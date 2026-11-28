@@ -21,7 +21,8 @@ const MIME = {
 
 const server = http.createServer((req, res) => {
   const urlPath = decodeURIComponent((req.url || '/').split('?')[0]);
-  const relPath = urlPath === '/' ? 'index.html' : urlPath.replace(/^\/+/, '');
+  const cleanRel = urlPath.replace(/^\/+/, '');
+  const relPath = !cleanRel || urlPath.endsWith('/') ? `${cleanRel}index.html` : cleanRel;
   const fullPath = path.resolve(ROOT, relPath);
 
   if (!fullPath.startsWith(ROOT)) {

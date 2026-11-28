@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="zh-CN" data-studio-light="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="日语 JLPT N4 词汇全息拆卡互动台：632 词 N4 难度分级卡池、假名读音与日语朗读、独立翻面看中文及教师单元备课中心。">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231b1429'/><path d='M16 4 19.2 12.8 28 16 19.2 19.2 16 28 12.8 19.2 4 16 12.8 12.8Z' fill='%23ff8fb8'/></svg>">
+  <title>JLPT N4 · 日语词汇全息拆卡台</title>
+  <link rel="stylesheet" href="src/styles.css?v=20261127jp1">
+</head>
+<body>
+  <h1 class="sr-only">日语 JLPT N4 词汇全息拆卡互动台</h1>
+
+  <header class="top-bar">
+    <div class="brand-stage-crest cet-brand-crest" aria-label="JLPT N4 日语词频典藏">
+      <span class="cet-brand-badge" style="background:linear-gradient(135deg,#d94b82,#8c1d4c)">JLPT N4</span>
+      <span class="cet-brand-text">
+        <strong>NIHONGO</strong>
+        <small>日语 N4 独立模块</small>
+      </span>
+    </div>
+
+    <nav class="tier-selector" id="tierSelector" aria-label="选择日语 N4 卡包或课堂单元"></nav>
+
+    <div class="utility-cluster">
+      <a class="util-btn" href="../" style="text-decoration:none;padding:0 11px;font-weight:700" title="切换到英语四级独立模块">
+        <span>英语 CET-4 ↗</span>
+      </a>
+
+      <button class="util-btn studio-btn" id="unitStudioBtn" type="button" title="日语老师备课：单独制作每一课的单元卡包">
+        <span>＋ 单元备课</span>
+      </button>
+
+      <button class="util-btn mode-btn" id="themeModeBtn" type="button" aria-label="切换舞台灯光模式">
+        <svg class="icon-mode" viewBox="0 0 20 20" width="15" height="15" aria-hidden="true">
+          <g class="icon-darkroom" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <path d="M10 2.5v2.2M6 4.2l1.2 1.8M14 4.2l-1.2 1.8"/>
+            <path d="M5.2 15.5h9.6L12.6 8H7.4z" fill="currentColor" fill-opacity="0.18"/>
+          </g>
+          <g class="icon-daylight" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <circle cx="10" cy="10" r="3.4"/>
+            <path d="M10 2.4v2M10 15.6v2M2.4 10h2M15.6 10h2M4.6 4.6l1.4 1.4M14 14l1.4 1.4M15.4 4.6 14 6M6 14l-1.4 1.4"/>
+          </g>
+        </svg>
+        <span id="themeModeLabel">暗房聚光</span>
+      </button>
+
+      <button class="util-btn mute-btn" id="muteBtn" type="button" aria-label="静音切换" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
+          <path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4z" fill="currentColor"/>
+          <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <g class="icon-sound-on">
+              <path d="M15.5 9.2a4 4 0 0 1 0 5.6"/>
+              <path d="M18.2 6.8a7.5 7.5 0 0 1 0 10.4"/>
+            </g>
+            <g class="icon-sound-off">
+              <path d="m15.5 9.5 5 5m0-5-5 5"/>
+            </g>
+          </g>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="pull-banner" id="pullBanner" aria-live="polite" hidden>
+    <span class="banner-kicker" id="bannerKicker">JLPT N4</span>
+    <strong class="banner-title" id="bannerTitle">N4 词王降临</strong>
+  </div>
+
+  <main class="stage" id="stage">
+    <div class="stage-backdrop" aria-hidden="true">
+      <div class="stage-optical-ribs"></div>
+      <i class="stage-vignette"></i>
+    </div>
+    <i class="stage-spotlight" aria-hidden="true"></i>
+    <i class="stage-grain" aria-hidden="true"></i>
+    <i class="pack-aura" id="packAura" aria-hidden="true"></i>
+    <i class="ground-shadow" id="groundShadow" aria-hidden="true"></i>
+
+    <div class="scene" id="scene">
+      <div class="jet-anchor" id="jetAnchor" aria-hidden="true">
+        <svg class="light-jet" id="lightJet" viewBox="0 0 100 76"></svg>
+      </div>
+
+      <div class="pack" id="pack">
+        <div class="pouch-face front" aria-hidden="true">
+          <span class="tear-label" id="tearLabel">◀ TEAR SEAL ⟶</span>
+          <i class="tear-guide"></i>
+          <span class="lip-shadow"><i class="foil-lip" id="bodyLip"></i></span>
+
+          <div class="pouch-foil-frame">
+            <div class="pouch-header">
+              <b class="brand-mark" id="brandLogo">JLPT N4</b>
+              <span class="edition-tag" id="editionTag">N4 全词库 · JLPT-N4</span>
+            </div>
+            <i class="pouch-halo-ring"></i>
+          </div>
+
+          <div class="mascot-slot cet-pack-emblem" id="mascotSlot"></div>
+
+          <div class="pouch-footer">
+            <div class="pouch-foot-row">
+              <span class="pack-foot left" id="footLeft">JLPT N4 CORPUS // 632 WORDS</span>
+              <span class="pack-foot right" id="footRight">5 VOCAB CARDS</span>
+            </div>
+            <span class="pack-micro-spec" id="microSpec">JAPANESE N4 EDITION · HOLO VOCAB</span>
+          </div>
+        </div>
+
+        <div class="pouch-face back" aria-hidden="true">
+          <i class="back-fin"></i>
+          <div class="back-print-box">
+            <b class="brand-mark back-mark" id="backLogo">JLPT N4</b>
+            <p class="back-blurb" id="backBlurb">632 JLPT N4 Words<br>Graded by Difficulty</p>
+            <span class="back-spec" id="backSpec">AUTHENTIC FOIL STUDY PACK · JLPT N4</span>
+          </div>
+          <i class="back-barcode"></i>
+        </div>
+
+        <div class="tear-flap" id="tearFlap" aria-hidden="true"></div>
+
+        <button
+          class="grab-zone"
+          id="grabZone"
+          type="button"
+          aria-label="JLPT N4 日语词汇补充包。按住顶部封口横向拖动撕开包装，或直接点击拆包。"
+        ></button>
+      </div>
+    </div>
+
+    <canvas class="confetti-canvas" id="confettiCanvas" aria-hidden="true"></canvas>
+  </main>
+
+  <div class="bottom-chrome">
+    <p class="gesture-hint" id="gestureHint">按住封口横向拖动撕开 · 可先摇包验货</p>
+
+    <footer class="console-dock" id="controlConsole" aria-label="日语抽卡与词本控制台">
+      <button class="console-item binder-trigger" id="binderBtn" type="button" aria-haspopup="dialog" aria-controls="binderModal">
+        <svg class="binder-icon" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+          <rect x="3" y="2.5" width="14" height="15" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M6.8 2.5v15M10.2 7.2h3.8M10.2 10.4h2.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+        <span class="console-meta">
+          <span class="console-kicker">N4 词本</span>
+          <strong class="console-val" id="binderCount">0 / 632</strong>
+        </span>
+        <i class="binder-bar" aria-hidden="true"><i id="binderFill"></i></i>
+      </button>
+
+      <i class="console-sep" aria-hidden="true"></i>
+
+      <div class="console-item pity-meter" id="pityBadge" aria-live="polite">
+        <span class="pity-pips" aria-hidden="true">
+          <i class="pity-pip active"></i>
+          <i class="pity-pip"></i>
+          <i class="pity-pip"></i>
+        </span>
+        <span class="console-meta">
+          <span class="console-kicker">高罕保底</span>
+          <strong class="console-val" id="pityText">3 包内必金</strong>
+        </span>
+      </div>
+
+      <i class="console-sep" aria-hidden="true"></i>
+
+      <div class="console-actions" id="actionDock">
+        <button class="dock-btn secondary" id="shakeBtn" type="button">摇包验货</button>
+        <button class="dock-btn primary" id="flipAllBtn" type="button" hidden>一键翻开</button>
+        <button class="dock-btn primary" id="againBtn" type="button" hidden>收纳入册 · 下一包</button>
+      </div>
+
+      <i class="console-sep" aria-hidden="true"></i>
+
+      <button class="console-item luck-switch" id="luckBtn" type="button" aria-pressed="false" title="切换下一包必出全闪高阶词包">
+        <i class="luck-led" aria-hidden="true"></i>
+        <span class="console-meta">
+          <span class="console-kicker">全闪冲刺</span>
+          <strong class="console-val" id="luckLabel">欧皇待命</strong>
+        </span>
+      </button>
+    </footer>
+  </div>
+
+  <!-- 日语 N4 记忆词本弹窗 -->
+  <div class="binder-modal" id="binderModal" role="dialog" aria-modal="true" aria-labelledby="binderTitle" hidden>
+    <div class="binder-backdrop" id="binderBackdrop"></div>
+    <section class="binder-sheet">
+      <header class="binder-head">
+        <div>
+          <p class="binder-sub" id="binderStatsText">已收录 0 / 632 · 已掌握 0 词 · 已拆 0 包</p>
+          <h2 class="binder-title" id="binderTitle">JLPT N4 · 日语记忆词本</h2>
+        </div>
+        <div class="binder-actions">
+          <button class="binder-tool-btn" id="exportBinderBtn" type="button">导出词本</button>
+          <button class="binder-tool-btn" id="importBinderBtn" type="button">导入词本</button>
+          <input type="file" id="importBinderInput" accept="application/json,.json" hidden>
+          <button class="binder-reset" id="resetBinderBtn" type="button">重置存档</button>
+          <button class="binder-close" id="closeBinderBtn" type="button">关闭</button>
+        </div>
+      </header>
+
+      <div class="binder-toolbar">
+        <input class="binder-search" id="binderSearch" type="search" placeholder="搜索已收录的日文汉字、假名、罗马音或中文释义..." autocomplete="off">
+        <div class="binder-filter-row">
+          <div class="binder-chip-group" id="binderScopeTabs">
+            <button class="binder-chip active" type="button" data-scope="owned">已收录</button>
+            <button class="binder-chip" type="button" data-scope="learning">待复习</button>
+            <button class="binder-chip" type="button" data-scope="mastered">已掌握 ✓</button>
+            <button class="binder-chip" type="button" data-scope="all">全词库 (632)</button>
+          </div>
+          <div class="binder-chip-group" id="binderTierTabs">
+            <button class="binder-chip active" type="button" data-tier="all">全等级</button>
+            <button class="binder-chip" type="button" data-tier="secret">词王</button>
+            <button class="binder-chip" type="button" data-tier="ultra">金卡</button>
+            <button class="binder-chip" type="button" data-tier="holo">全息</button>
+            <button class="binder-chip" type="button" data-tier="rare">核心</button>
+            <button class="binder-chip" type="button" data-tier="common">基石</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="binder-grid" id="binderGrid"></div>
+      <div class="binder-more-wrap" id="binderMoreWrap" hidden>
+        <button class="binder-more-btn" id="binderMoreBtn" type="button">加载更多词卡</button>
+      </div>
+
+      <div class="word-detail-overlay" id="wordDetailOverlay" hidden>
+        <div class="word-detail-backdrop" id="wordDetailBackdrop"></div>
+        <article class="word-detail-card" id="wordDetailCard">
+          <div class="detail-top-bar">
+            <span class="detail-freq-badge" id="detailFreq">N4 难度</span>
+            <span class="detail-rarity-badge" id="detailRarity">✦✦✦ N4 词王</span>
+            <button class="detail-close-btn" id="detailCloseBtn" type="button">✕</button>
+          </div>
+          <div class="detail-hero">
+            <span class="detail-pos" id="detailPos">N4語彙</span>
+            <h3 class="detail-word" id="detailWord">一生懸命</h3>
+            <div class="detail-phonetic-row">
+              <span class="detail-ipa" id="detailIpa">いっしょうけんめい</span>
+              <button class="detail-speak-btn" id="detailSpeakBtn" type="button">🔊 日语朗读</button>
+            </div>
+          </div>
+          <div class="detail-body">
+            <div class="detail-section">
+              <span class="detail-label">中文释义</span>
+              <p class="detail-meaning" id="detailMeaning">拼命地；尽最大努力</p>
+            </div>
+            <div class="detail-section">
+              <span class="detail-label">罗马音 · <i id="detailFocus">JLPT N4</i></span>
+              <p class="detail-collocation" id="detailCollocation">isshoukenmei</p>
+            </div>
+            <div class="detail-section">
+              <span class="detail-label">词汇说明</span>
+              <p class="detail-example" id="detailExample"></p>
+            </div>
+          </div>
+          <div class="detail-footer">
+            <div class="detail-nav-group">
+              <button class="detail-nav-btn" id="detailPrevBtn" type="button">← 上一词</button>
+              <button class="detail-nav-btn" id="detailNextBtn" type="button">下一词 →</button>
+            </div>
+            <div class="detail-action-group">
+              <button class="detail-action-btn" id="detail3dBtn" type="button">✨ 3D 检视</button>
+              <button class="detail-action-btn primary" id="detailMasterBtn" type="button">记住了</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <p class="sr-only" id="liveStatus" aria-live="polite"></p>
+
+  <!-- 重复卡听写/假名拼写校验弹窗 -->
+  <div class="spell-modal" id="spellGateModal" role="dialog" aria-modal="true" aria-labelledby="spellTitle" hidden>
+    <div class="spell-backdrop" id="spellBackdrop"></div>
+    <section class="spell-sheet">
+      <header class="spell-head">
+        <div>
+          <span class="spell-kicker" id="spellProgress">重复卡拼写挑战 · 1 / 1</span>
+          <h2 class="spell-title" id="spellTitle">输入日文、假名或罗马音解锁下一包</h2>
+        </div>
+        <button class="spell-close" id="spellCloseBtn" type="button">✕</button>
+      </header>
+
+      <div class="spell-prompt-card">
+        <div class="spell-meta-row">
+          <span class="spell-pos" id="spellPos">N4語彙</span>
+          <span class="spell-freq" id="spellFreq">JLPT N4</span>
+          <button class="spell-speak-btn" id="spellSpeakBtn" type="button">🔊 听日语发音</button>
+        </div>
+        <p class="spell-meaning" id="spellMeaning">拼命地</p>
+        <p class="spell-clue" id="spellClue"></p>
+        <p class="spell-colloc" id="spellColloc"></p>
+      </div>
+
+      <form class="spell-form" id="spellForm" autocomplete="off">
+        <input class="spell-input" id="spellInput" type="text" placeholder="输入日文汉字、平假名或罗马音..." autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" required>
+        <p class="spell-feedback" id="spellFeedback" aria-live="polite"></p>
+        <div class="spell-actions">
+          <button class="spell-btn secondary" id="spellReviewBtn" type="button">📖 回词本复习</button>
+          <button class="spell-btn primary" id="spellSubmitBtn" type="submit">确认拼写</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <!-- 日语教师单元备课中心弹窗 -->
+  <div class="unit-studio-modal" id="unitStudioModal" role="dialog" aria-modal="true" aria-labelledby="studioTitle" hidden>
+    <div class="unit-studio-backdrop" id="studioBackdrop"></div>
+    <section class="unit-studio-sheet">
+      <header class="binder-head">
+        <div>
+          <p class="binder-sub">为日语 N4 每一课单独定制专属拆卡包 · 支持导出 JSON 分享给班级</p>
+          <h2 class="binder-title" id="studioTitle">日语 N4 单元备课中心</h2>
+        </div>
+        <div class="binder-actions">
+          <button class="binder-tool-btn primary" id="newUnitBtn" type="button">＋ 新建单元</button>
+          <button class="binder-tool-btn" id="exportUnitsBtn" type="button">导出单元</button>
+          <button class="binder-tool-btn" id="importUnitsBtn" type="button">导入单元</button>
+          <input type="file" id="importUnitsInput" accept="application/json,.json" hidden>
+          <button class="binder-close" id="closeStudioBtn" type="button">关闭</button>
+        </div>
+      </header>
+
+      <div class="studio-body">
+        <aside class="studio-side">
+          <div class="studio-side-title">已建日语单元包</div>
+          <div class="studio-unit-list" id="studioUnitList"></div>
+        </aside>
+
+        <div class="studio-main">
+          <div class="studio-form-grid">
+            <label class="studio-field">
+              <span>单元名称</span>
+              <input id="unitNameInput" type="text" placeholder="如：第2課 日常会話">
+            </label>
+            <label class="studio-field">
+              <span>单元标签</span>
+              <input id="unitTagInput" type="text" placeholder="如：第2課">
+            </label>
+            <label class="studio-field studio-field-wide">
+              <span>课程副标题</span>
+              <input id="unitSubInput" type="text" placeholder="如：大家的日语 N4 精讲">
+            </label>
+          </div>
+
+          <div class="studio-field">
+            <span>卡包镀铝主题色</span>
+            <div class="studio-swatches" id="unitThemeSwatches"></div>
+          </div>
+
+          <div class="studio-bulk">
+            <div class="studio-bulk-head">
+              <strong>快速批量导入本课日语单词</strong>
+              <span>粘贴日文汉字、假名或罗马音（换行/逗号分隔），自动从 632 词 N4 词库匹配假名与中文释义</span>
+            </div>
+            <textarea id="unitBulkInput" rows="3" placeholder="例如：&#10;会場, 生きる, 習慣, 経験, 準備"></textarea>
+            <div class="studio-bulk-btns">
+              <button class="binder-tool-btn primary" id="unitBulkAddBtn" type="button">⚡ 智能匹配 N4 词库并加入</button>
+              <button class="binder-tool-btn" id="unitAddManualBtn" type="button">＋ 手动添加词条</button>
+            </div>
+          </div>
+
+          <div class="studio-draft-head">
+            <strong id="unitWordCount">当前单元共 0 词</strong>
+            <span>可直接修改词性、中文释义与难度等级</span>
+          </div>
+          <div class="studio-draft-list" id="unitDraftWords"></div>
+
+          <div class="studio-foot">
+            <button class="binder-reset" id="unitDeleteBtn" type="button" hidden>删除该单元</button>
+            <button class="dock-btn primary" id="unitSaveUseBtn" type="button">💾 保存并使用该单元包上课</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="src/main.js?v=20261127jp1"></script>
+</body>
+</html>
