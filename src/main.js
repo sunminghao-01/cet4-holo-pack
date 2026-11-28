@@ -1201,19 +1201,24 @@ function computeFanSlot(cardObj) {
   const vh = window.innerHeight;
 
   if (vh > vw * 1.15) {
-    const targetW = Math.min((vw - 34) / 2, (vh - 170) / 2.72 / 1.4, baseW);
-    const grid = [
-      [-1, -1, -4],
-      [1, -1, 4],
-      [0, 0, 0],
-      [-1, 1, 3],
-      [1, 1, -3],
+    const availW = vw - 22;
+    const availH = vh - 265;
+    const targetW = Math.min((availW - 16) / 3, availH / 2.22 / 1.42, baseW);
+    const cardH = targetW * 1.42;
+    const colGap = targetW + 8;
+    const rowY = cardH * 0.56;
+    const layout = [
+      [-colGap * 0.54, -rowY, -2.5],
+      [colGap * 0.54, -rowY, 2.5],
+      [-colGap, rowY, -3],
+      [0, rowY - 4, 0],
+      [colGap, rowY, 3],
     ][cardObj.slot];
     return {
-      x: grid[0] * (targetW / 2 + 5),
-      y: -12 + grid[1] * targetW * 1.4 * 0.85,
-      z: grid[0] || grid[1] ? 0 : 40,
-      rz: grid[2],
+      x: layout[0],
+      y: 8 + layout[1],
+      z: cardObj.slot === 3 ? 16 : 0,
+      rz: layout[2],
       s: targetW / baseW,
     };
   }
@@ -2050,6 +2055,7 @@ function syncPackGodVisual() {
   pack.classList.toggle('god-pack', isGod);
   packAura.classList.toggle('god-mode', isGod && (stageState === 'enter' || stageState === 'idle'));
   editionTag.textContent = isGod ? `${tier.label} · 全闪词王` : `${tier.label} · ${tier.code}`;
+  document.documentElement.style.setProperty('--stage-tier-glow', isGod ? '#ffd454' : tier.accent);
   renderPackEmblem(tier, isGod);
 }
 

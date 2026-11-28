@@ -2457,6 +2457,9 @@ html[data-studio-light="day"] .stage-optical-ribs {
   text-align: center;
   gap: 3px;
   margin: auto 0;
+  padding: 5px 8px;
+  border-radius: 12px;
+  background: radial-gradient(ellipse at center, rgba(6, 10, 22, 0.46) 0%, rgba(6, 10, 22, 0.16) 58%, transparent 82%);
 }
 
 .vocab-pos {
@@ -3119,4 +3122,400 @@ html[data-studio-light="day"] .detail-collocation {
   background: #1f8a4c;
   border-color: #7ee3a8;
   color: #ffffff;
+}
+
+
+/* ==========================================================================
+   UI 美化升级 & 深度移动端（手机版）响应式适配
+   ========================================================================== */
+
+:root {
+  --stage-tier-glow: #63b3ff;
+}
+
+button,
+.binder-slot,
+.tier-pill {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+/* 随卡包等级联动的高级环境氛围极光 */
+.stage-optical-ribs::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(58% 44% at 50% 44%, color-mix(in srgb, var(--stage-tier-glow) 18%, transparent), transparent 74%),
+    radial-gradient(40% 28% at 50% 0%, color-mix(in srgb, var(--stage-tier-glow) 14%, transparent), transparent 70%);
+  transition: background 480ms ease;
+}
+
+html[data-studio-light="day"] .stage-optical-ribs::after {
+  background:
+    radial-gradient(58% 44% at 50% 44%, color-mix(in srgb, var(--stage-tier-glow) 11%, transparent), transparent 74%);
+}
+
+/* 精致玻璃拟态微高光与动效 */
+.tier-selector,
+.console-dock,
+.cet-brand-crest {
+  box-shadow:
+    var(--chrome-shadow),
+    0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+}
+
+.tier-pill.active {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--tier-accent) 26%, transparent) 0%,
+    color-mix(in srgb, var(--tier-accent) 12%, transparent) 100%
+  );
+  border-color: color-mix(in srgb, var(--tier-accent) 70%, transparent);
+  box-shadow:
+    0 6px 20px -4px color-mix(in srgb, var(--tier-accent) 34%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.dock-btn.primary {
+  box-shadow:
+    0 8px 22px -6px rgba(33, 128, 71, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.binder-chip-group {
+  scrollbar-width: none;
+}
+.binder-chip-group::-webkit-scrollbar {
+  display: none;
+}
+
+/* ---------- 手机端（<= 640px）深度布局与触控优化 ---------- */
+@media (max-width: 640px) {
+  :root {
+    --pack-h: min(332px, 43dvh, 88vw);
+    --pack-w: calc(var(--pack-h) * 0.69);
+    --card-w: calc(var(--pack-w) * 0.88);
+    --card-h: calc(var(--card-w) * 1.42);
+  }
+
+  .top-bar {
+    top: max(10px, env(safe-area-inset-top));
+    left: 10px;
+    right: 10px;
+    padding-inline: 0;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto;
+    row-gap: 8px;
+    column-gap: 8px;
+  }
+
+  .cet-brand-crest {
+    justify-self: start;
+    padding: 5px 10px 5px 6px;
+    gap: 7px;
+  }
+
+  .cet-brand-badge {
+    font-size: 10px;
+    padding: 3px 7px;
+  }
+
+  .cet-brand-text strong {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+  }
+
+  .cet-brand-text small {
+    font-size: 9px;
+  }
+
+  .utility-cluster {
+    gap: 6px;
+  }
+
+  .util-btn {
+    height: 34px;
+    min-width: 34px;
+  }
+
+  /* 4 列等宽自适应卡包切换条，绝不出现丑陋横向滚动条 */
+  .tier-selector {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+    padding: 4px;
+    border-radius: 14px;
+    overflow: visible;
+  }
+
+  .tier-pill {
+    align-items: center;
+    text-align: center;
+    padding: 6px 3px;
+    border-radius: 10px;
+    gap: 1px;
+  }
+
+  .tier-pill-roman {
+    font-size: 8px;
+    letter-spacing: 0.06em;
+  }
+
+  .tier-pill-name {
+    font-size: 11px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+
+  .tier-pill-freq {
+    font-size: 9px;
+  }
+
+  /* 卡包封面徽章在手机端更紧凑清晰 */
+  .pack-crest-title {
+    font-size: 15px;
+  }
+  .pack-crest-freq {
+    font-size: 9.5px;
+    padding: 2px 6px;
+  }
+  .pack-crest-sub {
+    font-size: 8.5px;
+  }
+
+  /* 手机端词汇卡面字号精调 */
+  .vocab-window {
+    padding: 22px 7px 7px;
+  }
+  .vocab-freq-pill {
+    font-size: 8.5px;
+    padding: 1px 5px;
+  }
+  .vocab-focus-tag {
+    font-size: 7.5px;
+    max-width: 50%;
+  }
+  .vocab-word {
+    font-size: 16.5px;
+  }
+  .vocab-ipa {
+    font-size: 8.5px;
+  }
+  .vocab-collocation {
+    font-size: 8px;
+    padding: 2px 5px;
+  }
+  .vocab-plaque .vocab-meaning {
+    font-size: 11.5px;
+  }
+  .vocab-plaque .vocab-example {
+    font-size: 8.2px;
+  }
+
+  /* 底部手势提示 & 触控控制台 */
+  .bottom-chrome {
+    bottom: max(10px, env(safe-area-inset-bottom));
+    left: 10px !important;
+    right: 10px !important;
+    width: auto !important;
+    transform: none !important;
+    translate: none !important;
+    gap: 6px;
+  }
+
+  .gesture-hint {
+    font-size: 11px;
+    padding: 4px 10px;
+    text-align: center;
+    line-height: 1.35;
+  }
+
+  .console-dock {
+    width: 100%;
+    max-width: 440px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 8px;
+    border-radius: 20px;
+  }
+
+  .console-dock .pity-meter {
+    display: none;
+  }
+
+  .console-item {
+    height: 40px;
+    padding: 0 8px;
+    justify-content: center;
+    border-radius: 13px;
+  }
+
+  .console-kicker {
+    font-size: 9px;
+  }
+
+  .console-val {
+    font-size: 11.5px;
+  }
+
+  .console-actions {
+    justify-self: center;
+    gap: 6px;
+  }
+
+  .dock-btn {
+    height: 40px;
+    padding: 0 14px;
+    font-size: 12.5px;
+    border-radius: 13px;
+    white-space: nowrap;
+  }
+
+  /* 手机端词频词本：全屏底部抽屉风格 */
+  .binder-modal {
+    padding: 0;
+    align-items: flex-end;
+  }
+
+  .binder-sheet {
+    width: 100%;
+    max-width: 100%;
+    height: 92dvh;
+    max-height: 92dvh;
+    border-radius: 22px 22px 0 0;
+    border-bottom: none;
+  }
+
+  .binder-head {
+    padding: 14px 14px 10px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .binder-title {
+    font-size: 17px;
+  }
+
+  .binder-actions {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+
+  .binder-tool-btn,
+  .binder-reset,
+  .binder-close {
+    height: 32px;
+    padding: 0 6px;
+    font-size: 11.5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .binder-toolbar {
+    padding: 10px 14px 8px;
+    gap: 8px;
+  }
+
+  .binder-search {
+    font-size: 14px;
+    padding: 10px 12px;
+  }
+
+  .binder-filter-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+
+  .binder-chip-group {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 2px;
+  }
+
+  .binder-chip {
+    flex: 0 0 auto;
+    padding: 5px 11px;
+    font-size: 11.5px;
+  }
+
+  .binder-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 12px 14px 18px;
+    gap: 10px;
+  }
+
+  .binder-slot {
+    min-height: 204px;
+  }
+
+  .binder-vocab-art {
+    min-height: 118px;
+    padding: 24px 6px 22px !important;
+  }
+
+  .binder-word-hero {
+    font-size: 14.5px;
+  }
+
+  /* 手机端单词详情弹窗 */
+  .word-detail-overlay {
+    padding: 12px;
+    align-items: flex-end;
+  }
+
+  .word-detail-card {
+    width: 100%;
+    border-radius: 20px;
+    margin-bottom: max(4px, env(safe-area-inset-bottom));
+  }
+
+  .detail-word {
+    font-size: 30px;
+  }
+
+  .detail-body {
+    padding: 14px 16px;
+    gap: 11px;
+  }
+
+  .detail-meaning {
+    font-size: 16.5px;
+  }
+
+  .detail-footer {
+    padding: 10px 14px 14px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .detail-nav-group,
+  .detail-action-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .detail-nav-btn,
+  .detail-action-btn {
+    padding: 10px 12px;
+    font-size: 13px;
+    text-align: center;
+  }
 }
