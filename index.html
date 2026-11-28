@@ -51,31 +51,46 @@
 
     <!-- 立体镀铝卡包 -->
     <div class="pack-wrap" id="packWrap">
+      <!-- 撕开封口时喷射的彩虹光束 -->
+      <div class="pack-light-jet" id="packLightJet" aria-hidden="true"></div>
+
       <div class="booster-pack" id="boosterPack" role="button" tabindex="0" aria-label="词频互动补充包：横向拖动顶部封口或直接点击拆开">
         <div class="pack-top-strip" id="packStrip">
-          <span class="pack-tear-text">◀ 拖动撕开封口 · 或点击拆包 ⟶</span>
+          <div class="pack-crimp top"></div>
+          <span class="pack-tear-text">◀ TEAR SEAL · 横向撕开 ⟶</span>
           <div class="pack-tear-track"><i id="tearProgressBar"></i></div>
         </div>
 
+        <!-- 撕裂开口内侧高光缝 -->
+        <div class="pack-tear-slit" id="packTearSlit" aria-hidden="true"></div>
+
         <div class="pack-body">
-          <div class="pack-top-bar">
-            <b class="pack-brand-logo">CET-4</b>
-            <span class="pack-code-pill" id="packCode">LV1-BASE</span>
-          </div>
+          <div class="pack-foil-frame">
+            <div class="pack-top-bar">
+              <b class="pack-brand-logo">CET-4</b>
+              <span class="pack-code-pill" id="packCode">LV1-BASE</span>
+            </div>
 
-          <div class="pack-crest">
-            <div class="pack-crest-ring"></div>
-            <span class="pack-crest-tag" id="packTag">TIER I</span>
-            <strong class="pack-crest-title" id="packTitle">基础夯实包</strong>
-            <span class="pack-crest-freq" id="packFreq">5年考频 2–17 次</span>
-            <span class="pack-crest-sub" id="packSub">常考基石 + 高频核心</span>
-          </div>
+            <div class="pack-crest">
+              <svg class="pack-crest-svg" viewBox="0 0 200 200" aria-hidden="true">
+                <circle cx="100" cy="100" r="88" fill="none" stroke="currentColor" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="3 4"/>
+                <circle cx="100" cy="100" r="74" fill="rgba(6, 10, 20, 0.38)" stroke="currentColor" stroke-opacity="0.65" stroke-width="1.4"/>
+                <polygon points="100,18 115,85 182,100 115,115 100,182 85,115 18,100 85,85" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-opacity="0.72" stroke-width="1.1"/>
+              </svg>
+              <span class="pack-crest-tag" id="packTag">TIER I</span>
+              <strong class="pack-crest-title" id="packTitle">基础夯实包</strong>
+              <span class="pack-crest-freq" id="packFreq">5年考频 2–17 次</span>
+              <span class="pack-crest-sub" id="packSub">常考基石 + 高频核心</span>
+            </div>
 
-          <div class="pack-bottom-bar">
-            <span>CLASSROOM EDITION</span>
-            <span id="packCountBadge">5 张词卡</span>
+            <div class="pack-bottom-bar">
+              <span>CLASSROOM EDITION</span>
+              <span id="packCountBadge">5 张词卡</span>
+            </div>
           </div>
+          <div class="pack-crimp bottom"></div>
           <div class="pack-sheen"></div>
+          <div class="pack-foil-glitter"></div>
         </div>
       </div>
     </div>

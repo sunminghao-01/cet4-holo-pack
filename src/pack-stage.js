@@ -27,6 +27,8 @@ export class PackStage {
     this.packWrap = document.getElementById('packWrap');
     this.packEl = document.getElementById('boosterPack');
     this.packStrip = document.getElementById('packStrip');
+    this.packLightJet = document.getElementById('packLightJet');
+    this.packTearSlit = document.getElementById('packTearSlit');
     this.tearProgressBar = document.getElementById('tearProgressBar');
     this.packAura = document.getElementById('packAuraGlow');
     this.packTagEl = document.getElementById('packTag');
@@ -151,6 +153,14 @@ export class PackStage {
     if (this.tearProgressBar) {
       this.tearProgressBar.style.transform = `scaleX(${p.toFixed(3)})`;
     }
+    if (this.packTearSlit) {
+      this.packTearSlit.style.opacity = String(Math.min(1, p * 1.45));
+      this.packTearSlit.style.transform = `scaleX(${Math.max(0.02, p).toFixed(3)})`;
+    }
+    if (this.packLightJet) {
+      this.packLightJet.style.opacity = String(p > 0.08 ? Math.min(0.95, p * 1.15) : 0);
+      this.packLightJet.style.transform = `translateX(-50%) scale(${(0.45 + p * 0.72).toFixed(3)}, ${(0.3 + p * 0.95).toFixed(3)})`;
+    }
   }
 
   getPendingDuplicates() {
@@ -260,15 +270,26 @@ export class PackStage {
     el.innerHTML = `
       <div class="card-3d-inner">
         <div class="card-face-back">
-          <div class="card-back-pattern"></div>
+          <svg class="card-back-svg" viewBox="0 0 200 280" aria-hidden="true">
+            <rect x="12" y="12" width="176" height="256" rx="10" fill="none" stroke="currentColor" stroke-opacity="0.28" stroke-width="1"/>
+            <rect x="19" y="19" width="162" height="242" rx="7" fill="none" stroke="currentColor" stroke-opacity="0.15" stroke-width="0.7" stroke-dasharray="2.5 3"/>
+            <circle cx="100" cy="134" r="62" fill="none" stroke="currentColor" stroke-opacity="0.2" stroke-width="0.8"/>
+            <circle cx="100" cy="134" r="48" fill="none" stroke="currentColor" stroke-opacity="0.32" stroke-width="0.9" stroke-dasharray="2 3.5"/>
+            <ellipse cx="100" cy="134" rx="60" ry="24" transform="rotate(-30 100 134)" fill="none" stroke="currentColor" stroke-opacity="0.25" stroke-width="0.8"/>
+            <ellipse cx="100" cy="134" rx="60" ry="24" transform="rotate(30 100 134)" fill="none" stroke="currentColor" stroke-opacity="0.25" stroke-width="0.8"/>
+            <polygon points="100,66 111,123 168,134 111,145 100,202 89,145 32,134 89,123" fill="currentColor" fill-opacity="0.09" stroke="currentColor" stroke-opacity="0.42" stroke-width="0.9"/>
+          </svg>
+          <span class="card-back-top">CET-4 · 2021–2025</span>
           <span class="card-back-gem">◆</span>
-          <span class="card-back-label">CET-4 CLASSROOM</span>
+          <span class="card-back-label">HOLO VOCAB ARCHIVE</span>
           <span class="card-back-hint">点击翻开</span>
         </div>
         <div class="card-face-front">
           <span class="card-status-badge" hidden>NEW</span>
           ${foilStamp}
           <div class="card-window">
+            <div class="card-starburst"></div>
+            <div class="card-stardust"></div>
             <div class="card-top-pills">
               <span class="card-freq-pill">${card.source === 'unit' ? '单元重点' : `近5年 ${card.freq5y} 次`}</span>
               <span class="card-focus-pill">${card.examFocus}</span>
@@ -284,6 +305,7 @@ export class PackStage {
             <div class="card-colloc-bar">${card.collocation}</div>
           </div>
           <div class="card-foil-layer"></div>
+          <div class="card-glitter-layer"></div>
           <div class="card-glare-layer"></div>
           <div class="card-plaque">
             <div class="card-meaning-row">
@@ -356,7 +378,21 @@ export class PackStage {
     });
 
     this.state = 'spread';
-    this.layoutCards();
+    // 先把 5 张卡聚在袋口中心，再以弹性弧线依次弹射展开
+    this.cards.forEach((c, idx) => {
+      c.el.style.setProperty('--tx', '0px');
+      c.el.style.setProperty('--ty', '-28px');
+      c.el.style.setProperty('--rot', `${(idx - 2) * 8}deg`);
+      c.el.classList.add('is-emerging');
+    });
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        this.layoutCards();
+        this.cards.forEach((c, idx) => {
+          setTimeout(() => c.el.classList.remove('is-emerging'), idx * 55);
+        });
+      });
+    });
     this.onStateChange?.();
   }
 

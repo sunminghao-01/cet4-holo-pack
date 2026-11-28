@@ -2173,3 +2173,285 @@ html[data-theme="day"] .stage-bg-ribs {
     border-radius: 20px 20px 0 0;
   }
 }
+
+
+/* ==========================================================================
+   典藏级铝箔质感、彩虹喷流、激光全息射线与星尘闪烁着色升级
+   ========================================================================== */
+
+:root {
+  --svg-glitter: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='s'><feTurbulence type='fractalNoise' baseFrequency='.85' seed='7' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 13 0 0 0 -8'/></filter><rect width='140' height='140' filter='url(%23s)'/></svg>");
+}
+
+/* 撕开卡包时的彩虹光束喷流 */
+.pack-light-jet {
+  position: absolute;
+  left: 50%;
+  top: -70px;
+  width: 340px;
+  height: 220px;
+  transform: translateX(-50%) scale(0.45, 0.3);
+  transform-origin: center bottom;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 4;
+  background:
+    conic-gradient(
+      from 180deg at 50% 100%,
+      transparent 118deg,
+      rgba(255, 117, 168, 0.65) 138deg,
+      rgba(255, 214, 102, 0.8) 156deg,
+      rgba(138, 255, 152, 0.72) 174deg,
+      rgba(102, 227, 255, 0.85) 192deg,
+      rgba(168, 138, 255, 0.7) 210deg,
+      transparent 236deg
+    );
+  filter: blur(12px);
+  mix-blend-mode: screen;
+  transition: opacity 180ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 铝箔压纹锯齿边（上下封口） */
+.pack-crimp {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 12px;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.28) 0 2px,
+      rgba(0, 0, 0, 0.34) 2px 5px,
+      rgba(255, 255, 255, 0.1) 5px 7px
+    );
+  opacity: 0.78;
+}
+
+.pack-crimp.top {
+  top: 0;
+  border-radius: 14px 14px 0 0;
+}
+
+.pack-crimp.bottom {
+  bottom: 0;
+  border-radius: 0 0 15px 15px;
+}
+
+/* 撕裂开口内侧高光缝 */
+.pack-tear-slit {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  top: 13.5%;
+  height: 5px;
+  border-radius: 999px;
+  z-index: 8;
+  opacity: 0;
+  transform-origin: left center;
+  transform: scaleX(0.02);
+  background: linear-gradient(90deg, #ffffff, #ffe680 35%, #66e3ff 70%, #ff85e0);
+  box-shadow: 0 0 18px 4px rgba(255, 232, 140, 0.85);
+  pointer-events: none;
+}
+
+.pack-foil-frame {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 10px;
+  padding: 12px 12px 10px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.08), transparent 45%, rgba(0, 0, 0, 0.22));
+  margin-bottom: 8px;
+}
+
+.pack-crest {
+  color: var(--pack-accent);
+}
+
+.pack-crest-svg {
+  position: absolute;
+  inset: -8px;
+  width: calc(100% + 16px);
+  height: calc(100% + 16px);
+  filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.5));
+  pointer-events: none;
+}
+
+.pack-crest-title,
+.pack-crest-freq,
+.pack-crest-sub {
+  color: #ffffff;
+}
+
+.pack-foil-glitter {
+  position: absolute;
+  inset: 0;
+  background-image: var(--svg-glitter);
+  opacity: 0.16;
+  mix-blend-mode: color-dodge;
+  pointer-events: none;
+}
+
+/* 卡牌弹射入场状态 */
+.holo-card.is-emerging {
+  transform: translate(-50%, -50%) translate3d(0, 40px, -160px) scale(0.32) rotateZ(var(--rot));
+  opacity: 0;
+}
+
+/* 未翻开卡牌的高罕呼吸悬念光环 */
+.holo-card:not(.is-revealed).rarity-rare .card-face-back {
+  box-shadow: 0 14px 32px -6px rgba(139, 108, 255, 0.55), 0 0 0 1.5px rgba(178, 152, 255, 0.5);
+}
+
+.holo-card:not(.is-revealed).rarity-holo .card-face-back {
+  box-shadow: 0 14px 36px -4px rgba(56, 214, 255, 0.62), 0 0 0 1.5px rgba(102, 227, 255, 0.65);
+}
+
+.holo-card:not(.is-revealed).rarity-ultra .card-face-back {
+  box-shadow: 0 14px 40px -2px rgba(255, 192, 54, 0.72), 0 0 0 2px rgba(255, 216, 102, 0.8);
+  animation: auraPulse 1.8s ease-in-out infinite;
+}
+
+.holo-card:not(.is-revealed).rarity-secret .card-face-back {
+  box-shadow: 0 14px 44px 0 rgba(255, 92, 214, 0.78), 0 0 0 2px rgba(255, 168, 236, 0.88);
+  animation: auraPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes auraPulse {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.22); }
+}
+
+/* 卡背 SVG 玑镂星盘 */
+.card-back-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: rgba(210, 228, 255, 0.85);
+  pointer-events: none;
+}
+
+.rarity-ultra .card-back-svg { color: #ffd454; }
+.rarity-secret .card-back-svg { color: #ff8ae5; }
+
+.card-back-top {
+  position: absolute;
+  top: 14px;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.14em;
+  opacity: 0.72;
+}
+
+/* ==================== 典藏级全息激光射线 + 星尘着色 ==================== */
+.card-starburst {
+  position: absolute;
+  inset: -45%;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  mix-blend-mode: color-dodge;
+  background:
+    repeating-conic-gradient(
+      from 0deg at var(--mx) var(--my),
+      rgba(255, 117, 168, 0.52) 0deg 8deg,
+      rgba(255, 214, 102, 0.56) 8deg 16deg,
+      rgba(130, 255, 152, 0.48) 16deg 24deg,
+      rgba(102, 227, 255, 0.58) 24deg 32deg,
+      rgba(168, 138, 255, 0.54) 32deg 40deg
+    );
+  transition: opacity 260ms ease;
+}
+
+.rarity-holo .card-starburst {
+  opacity: 0.34;
+}
+
+.rarity-ultra .card-starburst {
+  opacity: 0.62;
+  background:
+    repeating-conic-gradient(
+      from 0deg at var(--mx) var(--my),
+      rgba(255, 240, 150, 0.68) 0deg 6deg,
+      rgba(255, 178, 46, 0.32) 6deg 12deg,
+      rgba(255, 255, 255, 0.55) 12deg 18deg,
+      rgba(235, 118, 42, 0.25) 18deg 24deg
+    );
+}
+
+.rarity-secret .card-starburst {
+  opacity: 0.78;
+}
+
+.card-stardust {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background-image: var(--svg-glitter);
+  opacity: 0.14;
+  mix-blend-mode: color-dodge;
+}
+
+.rarity-holo .card-stardust,
+.rarity-ultra .card-stardust,
+.rarity-secret .card-stardust {
+  opacity: 0.36;
+}
+
+/* 边框与画窗选择性虹彩全息闪膜（下方哑光铭牌 z-index: 6 保持高对比清晰） */
+.card-foil-layer {
+  z-index: 4;
+  background:
+    repeating-linear-gradient(
+      114deg,
+      #ff75a8 0%,
+      #ffd166 7%,
+      #9eff87 14%,
+      #66e3ff 21%,
+      #9c8aff 28%,
+      #ff75a8 35%
+    );
+  background-size: 260% 260%;
+  background-position: var(--mx) var(--my);
+}
+
+.rarity-ultra .card-foil-layer {
+  opacity: 0.52;
+}
+
+.rarity-secret .card-foil-layer {
+  opacity: 0.62;
+}
+
+.card-glitter-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  background-image: var(--svg-glitter);
+  opacity: 0.12;
+  mix-blend-mode: color-dodge;
+}
+
+.rarity-ultra .card-glitter-layer,
+.rarity-secret .card-glitter-layer {
+  opacity: 0.34;
+}
+
+/* 强化卡面边框金属倒角光泽 */
+.rarity-ultra .card-face-front {
+  border-color: rgba(255, 232, 148, 0.85);
+  box-shadow: 0 22px 44px -10px rgba(255, 192, 54, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.65);
+}
+
+.rarity-secret .card-face-front {
+  border-color: rgba(255, 198, 245, 0.85);
+  box-shadow: 0 22px 48px -10px rgba(200, 96, 255, 0.52), inset 0 1px 1px rgba(255, 255, 255, 0.72);
+}
