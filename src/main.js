@@ -12,7 +12,7 @@ import {
   matchUnitWords,
   normalizeUnitWord,
   getAllPackTiers,
-} from './cards-config.js?v=20261127g';
+} from './cards-config.js?v=20261127h';
 import { createSoundController } from './sound.js';
 
 function speakWord(word) {

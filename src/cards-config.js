@@ -151,7 +151,7 @@ const TIER_STYLES = {
   },
 };
 
-const corpusResp = await fetch(new URL('./cet4-corpus.json?v=20261127g', import.meta.url));
+const corpusResp = await fetch(new URL('./cet4-corpus.json?v=20261127h', import.meta.url));
 const rawTuples = await corpusResp.json();
 const totalCount = rawTuples.length;
 
@@ -203,28 +203,68 @@ export const UNIT_THEME_PRESETS = [
 
 const DEFAULT_DEMO_UNITS = [
   {
-    id: 'unit-demo-1',
-    tag: 'UNIT 1',
-    name: 'Unit 1 示范课',
-    subtitle: '课堂精讲 · 科技与生活',
-    themeId: 'emerald',
+    id: 'unit-5',
+    tag: 'UNIT 5',
+    name: 'Unit 5',
+    subtitle: '课堂精讲 · 春节与年兽传说（按难度分级）',
+    themeId: 'cobalt',
     words: [
-      { word: 'sustainable', pos: 'adj.', meaning: '可持续的；环保的', phonetic: '/səˈsteɪnəbl/', collocation: 'sustainable development', example: 'Sustainable cities balance economic growth with ecology.', rarity: 'secret', freq5y: 38 },
-      { word: 'approach', pos: 'n./v.', meaning: '方法；途径；接近', phonetic: '/əˈprəʊtʃ/', collocation: 'an approach to sth.', example: 'Universities are adopting a practical approach to teaching.', rarity: 'ultra', freq5y: 36 },
-      { word: 'significant', pos: 'adj.', meaning: '重要的；显著的', phonetic: '/sɪɡˈnɪfɪkənt/', collocation: 'a significant increase', example: 'The survey revealed a significant shift in reading habits.', rarity: 'holo', freq5y: 26 },
-      { word: 'contribute', pos: 'v.', meaning: '贡献；促成；导致', phonetic: '/kənˈtrɪbjuːt/', collocation: 'contribute to growth', example: 'Regular exercise contributes to better sleep quality.', rarity: 'rare', freq5y: 15 },
-      { word: 'adapt', pos: 'v.', meaning: '适应；改编', phonetic: '/əˈdæpt/', collocation: 'adapt to changes', example: 'Students must adapt to the new learning environment quickly.', rarity: 'common', freq5y: 9 },
-      { word: 'consumer', pos: 'n.', meaning: '消费者；用户', phonetic: '/kənˈsjuːmə(r)/', collocation: 'consumer behavior', example: 'Modern consumers value both quality and sustainability.', rarity: 'secret', freq5y: 46 },
-      { word: 'impact', pos: 'n./v.', meaning: '影响；冲击', phonetic: '/ˈɪmpækt/', collocation: 'have an impact on', example: 'Short videos have a huge impact on how youth learn.', rarity: 'holo', freq5y: 23 },
-      { word: 'opportunity', pos: 'n.', meaning: '机会；时机', phonetic: '/ˌɒpəˈtjuːnəti/', collocation: 'equal opportunities', example: 'Studying abroad provides a valuable opportunity to grow.', rarity: 'rare', freq5y: 14 },
+      // ---- SECRET · 殿堂词王（高阶低频/拼写与词义双难，2 词） ----
+      { word: 'synonymous', pos: 'adj.', meaning: '同义的；近义的', phonetic: '/sɪˈnɑːnɪməs/', collocation: 'be synonymous with', example: 'Red lanterns are synonymous with Chinese New Year.', rarity: 'secret', freq5y: 25 },
+      { word: 'couplet', pos: 'n.', meaning: '对联', phonetic: '/ˈkʌplət/', collocation: 'Spring Festival couplets', example: 'Families paste red couplets on both sides of the door.', rarity: 'secret', freq5y: 22 },
+
+      // ---- ULTRA · 压轴金卡（熟词生义/一词多义核心难点，4 词） ----
+      { word: 'observe', pos: 'vt.', meaning: '遵守，奉行（习俗）；庆祝', phonetic: '/əbˈzɜːrv/', collocation: 'observe a custom / festival', example: 'People around the world observe the Lunar New Year.', rarity: 'ultra', freq5y: 30 },
+      { word: 'charge', pos: 'n./v.', meaning: '猛攻，猛冲；费用，收费；指控，控告', phonetic: '/tʃɑːrdʒ/', collocation: 'charge forward / in charge of', example: 'The fierce beast charged toward the village at night.', rarity: 'ultra', freq5y: 29 },
+      { word: 'ward', pos: 'v./n.', meaning: '防止，抵挡（疾病、危险、攻击等）；病房', phonetic: '/wɔːrd/', collocation: 'ward off evil spirits', example: 'Loud firecrackers were used to ward off bad luck.', rarity: 'ultra', freq5y: 26 },
+      { word: 'wit', pos: 'n.', meaning: '理解力；颖悟力；机智', phonetic: '/wɪt/', collocation: 'quick wit / keep one\'s wits', example: 'The villagers outsmarted the monster with their wit.', rarity: 'ultra', freq5y: 24 },
+
+      // ---- HOLO · 必考全息（多义/派生/文化特色词，6 词） ----
+      { word: 'relative', pos: 'n./adj.', meaning: '亲戚，亲属；相对的，比较的；(relative to)与……有关的', phonetic: '/ˈrelətɪv/', collocation: 'visit relatives / relative to', example: 'People travel home to reunite with family and relatives.', rarity: 'holo', freq5y: 22 },
+      { word: 'original', pos: 'adj./n.', meaning: '起初的，原来的；原作的；原作，原稿', phonetic: '/əˈrɪdʒənl/', collocation: 'the original legend', example: 'The original story of Nian has been told for centuries.', rarity: 'holo', freq5y: 21 },
+      { word: 'explosion', pos: 'n.', meaning: '爆炸（声）', phonetic: '/ɪkˈsploʊʒn/', collocation: 'a loud explosion', example: 'The sudden explosion of firecrackers filled the night sky.', rarity: 'holo', freq5y: 19 },
+      { word: 'lunar', pos: 'adj.', meaning: '月亮的；月球的；农历的', phonetic: '/ˈluːnər/', collocation: 'the lunar calendar / Lunar New Year', example: 'Spring Festival falls on the first day of the lunar year.', rarity: 'holo', freq5y: 18 },
+      { word: 'firecracker', pos: 'n.', meaning: '爆竹；鞭炮', phonetic: '/ˈfaɪərkrækər/', collocation: 'set off firecrackers', example: 'Children love watching adults set off firecrackers.', rarity: 'holo', freq5y: 18 },
+      { word: 'horned', pos: 'adj.', meaning: '有角的；有角状物的', phonetic: '/hɔːrnd/', collocation: 'a horned monster', example: 'Legend describes Nian as a fierce horned beast.', rarity: 'holo', freq5y: 16 },
+
+      // ---- RARE · 高频核心（常用核心实词，7 词） ----
+      { word: 'survive', pos: 'v.', meaning: '幸存，幸免于难；仍然存在，保存下来', phonetic: '/sərˈvaɪv/', collocation: 'survive the winter', example: 'Ancient traditions still survive in modern celebrations.', rarity: 'rare', freq5y: 16 },
+      { word: 'custom', pos: 'n.', meaning: '风俗，习俗；日常习惯', phonetic: '/ˈkʌstəm/', collocation: 'traditional custom', example: 'Giving red envelopes is a cherished festival custom.', rarity: 'rare', freq5y: 15 },
+      { word: 'weapon', pos: 'n.', meaning: '武器，兵器；手段，工具', phonetic: '/ˈwepən/', collocation: 'a powerful weapon', example: 'Light and noise became their best weapon against fear.', rarity: 'rare', freq5y: 14 },
+      { word: 'frighten', pos: 'vt.', meaning: '使害怕；使惊吓', phonetic: '/ˈfraɪtn/', collocation: 'frighten away', example: 'Bright red paper helped frighten the monster away.', rarity: 'rare', freq5y: 13 },
+      { word: 'cattle', pos: 'n.', meaning: '牛', phonetic: '/ˈkætl/', collocation: 'herd of cattle', example: 'The villagers hid their cattle safely inside the barn.', rarity: 'rare', freq5y: 12 },
+      { word: 'beggar', pos: 'n.', meaning: '乞丐', phonetic: '/ˈbeɡər/', collocation: 'an old beggar', example: 'A mysterious old beggar revealed the secret to the village.', rarity: 'rare', freq5y: 11 },
+      { word: 'robe', pos: 'n.', meaning: '长袍', phonetic: '/roʊb/', collocation: 'a red silk robe', example: 'The old man wore a bright red robe that night.', rarity: 'rare', freq5y: 10 },
+
+      // ---- COMMON · 常考基石（基础日常高频词，8 词） ----
+      { word: 'allow', pos: 'vt.', meaning: '允许，准许；留出，给予', phonetic: '/əˈlaʊ/', collocation: 'allow sb. to do sth.', example: 'The holiday allows families to spend quality time together.', rarity: 'common', freq5y: 9 },
+      { word: 'celebrate', pos: 'v.', meaning: '庆祝', phonetic: '/ˈselɪbreɪt/', collocation: 'celebrate the New Year', example: 'Everyone gathered to celebrate the arrival of spring.', rarity: 'common', freq5y: 9 },
+      { word: 'monster', pos: 'n./adj.', meaning: '怪物，恶人，恶魔；巨大的，庞大的', phonetic: '/ˈmɑːnstər/', collocation: 'a legendary monster', example: 'The monster Nian feared bright light and loud noises.', rarity: 'common', freq5y: 8 },
+      { word: 'evil', pos: 'adj./n.', meaning: '恶魔的，罪恶的；邪恶，恶行', phonetic: '/ˈiːvl/', collocation: 'evil spirits', example: 'Red decorations symbolize driving away evil forces.', rarity: 'common', freq5y: 8 },
+      { word: 'eve', pos: 'n.', meaning: '前夕；前一天', phonetic: '/iːv/', collocation: 'New Year\'s Eve', example: 'Families share a reunion dinner on New Year\'s Eve.', rarity: 'common', freq5y: 7 },
+      { word: 'bottom', pos: 'n.', meaning: '底部，最下部；水底', phonetic: '/ˈbɑːtəm/', collocation: 'at the bottom of the sea', example: 'Legend says the beast lived at the bottom of the sea.', rarity: 'common', freq5y: 7 },
+      { word: 'shore', pos: 'n.', meaning: '岸；滨', phonetic: '/ʃɔːr/', collocation: 'come up to the shore', example: 'Every winter, the beast climbed up onto the shore.', rarity: 'common', freq5y: 6 },
+      { word: 'cloth', pos: 'n.', meaning: '布料；(作某一用途的)一块布', phonetic: '/klɔːθ/', collocation: 'a piece of red cloth', example: 'They hung red cloth across the doorway for protection.', rarity: 'common', freq5y: 6 },
     ],
   },
 ];
 
+const UNIT5_SYNC_KEY = 'cet4-unit5-graded-v1';
+
 export function loadCustomUnits() {
   try {
     const raw = JSON.parse(localStorage.getItem(UNITS_STORAGE_KEY) || 'null');
-    if (Array.isArray(raw)) return raw;
+    if (Array.isArray(raw)) {
+      if (!localStorage.getItem(UNIT5_SYNC_KEY)) {
+        const gradedU5 = structuredClone(DEFAULT_DEMO_UNITS[0]);
+        const idx = raw.findIndex((u) => /unit\s*5/i.test(u.name || '') || /unit\s*5/i.test(u.tag || ''));
+        if (idx >= 0) raw[idx] = { ...gradedU5, id: raw[idx].id };
+        else raw.push(gradedU5);
+        localStorage.setItem(UNITS_STORAGE_KEY, JSON.stringify(raw));
+        localStorage.setItem(UNIT5_SYNC_KEY, '1');
+      }
+      return raw;
+    }
   } catch {}
   return structuredClone(DEFAULT_DEMO_UNITS);
 }
