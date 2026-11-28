@@ -12,7 +12,7 @@ import {
   matchUnitWords,
   normalizeUnitWord,
   getAllPackTiers,
-} from './cards-config.js';
+} from './cards-config.js?v=20261127c';
 import { createSoundController } from './sound.js';
 
 function speakWord(word) {
@@ -1172,8 +1172,11 @@ const smoothStep = (a, b, x) => {
 };
 
 function stripChineseForFront(text) {
-  const cleaned = String(text || '').replace(/[\u4e00-\u9fff（）【】，。；：、…！？]+/g, ' ').replace(/\s+/g, ' ').trim();
-  return cleaned;
+  return String(text || '')
+    .replace(/[\u4e00-\u9fff（）()【】，。；：、…！？]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .replace(/^[\s.;:,\-…/]+|[\s.;:,\-…/]+$/g, '')
+    .trim();
 }
 
 function buildCardBackMarkup(cardDef) {
