@@ -4343,3 +4343,36 @@ html[data-studio-light="day"] .studio-in option {
     -webkit-line-clamp: 1;
   }
 }
+
+
+/* 独立翻面按钮（正面看中文 / 背面回英文，不与点击卡面 3D 放大冲突） */
+.flip-side-btn {
+  appearance: none;
+  border: 1px solid currentColor;
+  background: rgba(50, 173, 98, 0.16);
+  color: inherit;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: transform 140ms ease, background 140ms ease;
+}
+
+.flip-side-btn:hover {
+  background: rgba(50, 173, 98, 0.34);
+  transform: scale(1.04);
+}
+
+.flip-side-btn.back-flip-btn {
+  align-self: center;
+  border-color: rgba(102, 227, 255, 0.45);
+  background: rgba(102, 227, 255, 0.16);
+  color: #cff5ff;
+  padding: 3px 10px;
+}
+
+.flip-side-btn.back-flip-btn:hover {
+  background: rgba(102, 227, 255, 0.32);
+}

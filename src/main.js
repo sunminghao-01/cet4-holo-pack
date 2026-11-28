@@ -12,7 +12,7 @@ import {
   matchUnitWords,
   normalizeUnitWord,
   getAllPackTiers,
-} from './cards-config.js?v=20261127f';
+} from './cards-config.js?v=20261127g';
 import { createSoundController } from './sound.js';
 
 function speakWord(word) {
@@ -1195,7 +1195,7 @@ function buildCardBackMarkup(cardDef) {
       `<p class="back-ans-colloc">${cardDef.collocation || ''}</p>` +
       `<p class="back-ans-example">${cardDef.example || ''}</p>` +
       `</div>` +
-      `<span class="back-ans-flip-hint">点击翻回英文面 ↻</span>` +
+      `<button class="flip-side-btn back-flip-btn" type="button" data-flip-card="1">↻ 翻回英文面</button>` +
       `</div>`
     : '';
 
@@ -1257,7 +1257,7 @@ function buildCardMarkup(cardDef, { foilVariant = null, showNew = false } = {}) 
     `<i class="foil-glare"></i>` +
     `<div class="card-plaque vocab-plaque">` +
     `<div class="card-head-row">` +
-    `<b class="card-title vocab-flip-prompt">点击翻面看释义 ↻</b>` +
+    `<button class="flip-side-btn" type="button" data-flip-card="1">↻ 翻面看中文</button>` +
     `<span class="card-tag">${cardDef.tag}</span>` +
     `</div>` +
     `<p class="card-trait vocab-example">${frontExample}</p>` +
@@ -1351,7 +1351,7 @@ function updateDockButtons() {
     againBtn.textContent = '收纳入册 · 下一包';
     againBtn.classList.remove('secondary', 'spell-locked');
     againBtn.classList.add('primary');
-    gestureHint.textContent = '点卡片可正反翻面查看中文释义 · 点 🔊 跟读发音 · 点「收纳入册 · 下一包」收回';
+    gestureHint.textContent = '点卡面 3D 放大 · 点「↻ 翻面看中文」切换中英文 · 点 🔊 朗读';
     gestureHint.classList.remove('hidden');
   }
 }
@@ -1488,20 +1488,28 @@ function spawnPackCards() {
       }
       if (cardObj.phase !== 'fanned') return;
       e.stopPropagation();
+      const flipBtn = e.target.closest('[data-flip-card]');
+      if (flipBtn && cardObj.revealed) {
+        e.stopPropagation();
+        if (clockSec - cardObj.flippedAt < 0.2) return;
+        cardObj.showingAnswer = !cardObj.showingAnswer;
+        cardObj.flippedAt = clockSec;
+        sound.call('cardFlip', 'common', cardObj.slot);
+        cardObj.flip.configure(0.42, 0.22);
+        cardObj.flip.to = cardObj.showingAnswer ? 180 : 0;
+        if (prefersReducedMotion) {
+          cardObj.flip.x = cardObj.showingAnswer ? 180 : 0;
+        }
+        cardObj.el.classList.toggle('showing-answer', cardObj.showingAnswer);
+        return;
+      }
       if (!cardObj.revealed) {
         flipCard(cardObj);
         return;
       }
       if (clockSec - cardObj.flippedAt < 0.24) return;
-      cardObj.showingAnswer = !cardObj.showingAnswer;
-      cardObj.flippedAt = clockSec;
-      sound.call('cardFlip', 'common', cardObj.slot);
-      cardObj.flip.configure(0.42, 0.22);
-      cardObj.flip.to = cardObj.showingAnswer ? 180 : 0;
-      if (prefersReducedMotion) {
-        cardObj.flip.x = cardObj.showingAnswer ? 180 : 0;
-      }
-      cardObj.el.classList.toggle('showing-answer', cardObj.showingAnswer);
+      sound.call('click');
+      zoomedCard = zoomedCard === cardObj ? null : cardObj;
     });
 
     return cardObj;
