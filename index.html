@@ -283,6 +283,50 @@
 
   <p class="sr-only" id="liveStatus" aria-live="polite"></p>
 
+  <!-- 重复卡拼写校验关卡弹窗 -->
+  <div class="spell-modal" id="spellGateModal" role="dialog" aria-modal="true" aria-labelledby="spellTitle" hidden>
+    <div class="spell-backdrop" id="spellBackdrop"></div>
+    <section class="spell-sheet">
+      <header class="spell-head">
+        <div>
+          <span class="spell-kicker" id="spellProgress">重复卡拼写挑战 · 1 / 1</span>
+          <h2 class="spell-title" id="spellTitle">拼写通过后解锁下一包</h2>
+        </div>
+        <button class="spell-close" id="spellCloseBtn" type="button" aria-label="关闭拼写弹窗">✕</button>
+      </header>
+
+      <div class="spell-prompt-card">
+        <div class="spell-meta-row">
+          <span class="spell-pos" id="spellPos">n.</span>
+          <span class="spell-freq" id="spellFreq">近5年 46 次</span>
+          <button class="spell-speak-btn" id="spellSpeakBtn" type="button">🔊 听发音</button>
+        </div>
+        <p class="spell-meaning" id="spellMeaning">消费者；用户</p>
+        <p class="spell-clue" id="spellClue">提示：8 个字母 · c _ _ _ _ _ _ r</p>
+        <p class="spell-colloc" id="spellColloc"></p>
+      </div>
+
+      <form class="spell-form" id="spellForm" autocomplete="off">
+        <input
+          class="spell-input"
+          id="spellInput"
+          type="text"
+          placeholder="请输入对应的英文单词..."
+          autocomplete="off"
+          autocapitalize="none"
+          autocorrect="off"
+          spellcheck="false"
+          required
+        >
+        <p class="spell-feedback" id="spellFeedback" aria-live="polite"></p>
+        <div class="spell-actions">
+          <button class="spell-btn secondary" id="spellReviewBtn" type="button">📖 回词本复习</button>
+          <button class="spell-btn primary" id="spellSubmitBtn" type="submit">确认拼写</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
   <script type="module" src="src/main.js"></script>
 </body>
 </html>

@@ -80,6 +80,20 @@ const detailPrevBtn = $('#detailPrevBtn');
 const detailNextBtn = $('#detailNextBtn');
 const detail3dBtn = $('#detail3dBtn');
 const detailMasterBtn = $('#detailMasterBtn');
+const spellGateModal = $('#spellGateModal');
+const spellBackdrop = $('#spellBackdrop');
+const spellCloseBtn = $('#spellCloseBtn');
+const spellProgress = $('#spellProgress');
+const spellPos = $('#spellPos');
+const spellFreq = $('#spellFreq');
+const spellSpeakBtn = $('#spellSpeakBtn');
+const spellMeaning = $('#spellMeaning');
+const spellClue = $('#spellClue');
+const spellColloc = $('#spellColloc');
+const spellForm = $('#spellForm');
+const spellInput = $('#spellInput');
+const spellFeedback = $('#spellFeedback');
+const spellReviewBtn = $('#spellReviewBtn');
 const tierSelector = $('#tierSelector');
 
 const pouchFaces = [...pack.querySelectorAll(':scope > .pouch-face')];
@@ -1243,21 +1257,35 @@ function computeFanSlot(cardObj) {
   };
 }
 
+function getPendingDuplicateCards() {
+  return cards.filter((c) => c.revealed && c.isDuplicate && !c.spellPassed);
+}
+
 function updateDockButtons() {
   if (stageState !== 'spread') return;
   const unrevealed = cards.filter((c) => !c.revealed);
+  const pendingDups = getPendingDuplicateCards();
   if (unrevealed.length > 0) {
     flipAllBtn.hidden = false;
     flipAllBtn.textContent = `一键翻开 (${unrevealed.length})`;
     againBtn.hidden = false;
-    againBtn.textContent = '收起换包';
+    againBtn.textContent = pendingDups.length > 0 ? `✍️ 拼写解锁 (${pendingDups.length})` : '收起换包';
     againBtn.classList.remove('primary');
     againBtn.classList.add('secondary');
+    againBtn.classList.toggle('spell-locked', pendingDups.length > 0);
+  } else if (pendingDups.length > 0) {
+    flipAllBtn.hidden = true;
+    againBtn.hidden = false;
+    againBtn.textContent = `✍️ 拼写解锁下一包 (${pendingDups.length})`;
+    againBtn.classList.remove('secondary');
+    againBtn.classList.add('primary', 'spell-locked');
+    gestureHint.textContent = `抽到 ${pendingDups.length} 张重复卡 · 拼写通过后才可拆下一包（不会可回词本复习）`;
+    gestureHint.classList.remove('hidden');
   } else {
     flipAllBtn.hidden = true;
     againBtn.hidden = false;
     againBtn.textContent = '收纳入册 · 下一包';
-    againBtn.classList.remove('secondary');
+    againBtn.classList.remove('secondary', 'spell-locked');
     againBtn.classList.add('primary');
     gestureHint.textContent = '全部已自动存入词本 · 点卡片放大跟读，或点「收纳入册 · 下一包」收回';
     gestureHint.classList.remove('hidden');
@@ -1276,7 +1304,18 @@ function flipCard(cardObj, { silentBanner = false } = {}) {
   const isNew = recordCardUnlock(def, foilVariant);
 
   if (isNew && cardObj.newBadgeEl) {
+    cardObj.newBadgeEl.textContent = 'NEW';
+    cardObj.newBadgeEl.classList.remove('dup-badge', 'dup-passed');
     cardObj.newBadgeEl.hidden = false;
+  } else if (!isNew) {
+    cardObj.isDuplicate = true;
+    cardObj.spellPassed = false;
+    if (cardObj.newBadgeEl) {
+      cardObj.newBadgeEl.textContent = '重复 · 待拼写';
+      cardObj.newBadgeEl.classList.add('dup-badge');
+      cardObj.newBadgeEl.classList.remove('dup-passed');
+      cardObj.newBadgeEl.hidden = false;
+    }
   }
 
   cardObj.el.setAttribute(
@@ -1976,6 +2015,11 @@ tierSelector?.addEventListener('click', (e) => {
   if (!btn) return;
   const nextIdx = Number(btn.dataset.tierIdx);
   if (Number.isNaN(nextIdx) || nextIdx === selectedTierIndex) return;
+  if (getPendingDuplicateCards().length > 0) {
+    sound.call('ouch');
+    openSpellGate({ autoContinue: true });
+    return;
+  }
   sound.call('click');
   selectedTierIndex = nextIdx;
   renderTierSelector();
@@ -2004,9 +2048,141 @@ tierSelector?.addEventListener('click', (e) => {
 });
 
 let isRetracting = false;
+let activeSpellCard = null;
+let spellAutoContinue = false;
+
+function maskWordInText(text, word) {
+  if (!text || !word) return '';
+  const escaped = word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return text.replace(new RegExp(escaped, 'gi'), '_____');
+}
+
+function buildLetterClue(word) {
+  if (word.length <= 2) return `${word.length} 个字母`;
+  const mid = Array.from({ length: word.length - 2 }, () => '_').join(' ');
+  return `提示：${word.length} 个字母 · ${word[0]} ${mid} ${word[word.length - 1]}`;
+}
+
+function renderSpellGate() {
+  const pending = getPendingDuplicateCards();
+  if (!pending.length) {
+    closeSpellGate();
+    updateDockButtons();
+    if (spellAutoContinue) {
+      spellAutoContinue = false;
+      showPullBanner('SPELLING PASSED', '重复词拼写全部通过 · 已解锁下一包！', 2400);
+      retractCardsAndEnterFreshPack();
+    }
+    return;
+  }
+
+  activeSpellCard = pending[0];
+  const { def } = activeSpellCard;
+  const totalDups = cards.filter((c) => c.revealed && c.isDuplicate).length;
+  const doneDups = totalDups - pending.length;
+
+  spellProgress.textContent = `重复卡拼写挑战 · 第 ${doneDups + 1} / ${totalDups} 词`;
+  spellPos.textContent = def.pos;
+  spellFreq.textContent = `近5年 ${def.freq5y} 次`;
+  spellMeaning.textContent = def.meaning;
+  spellClue.textContent = buildLetterClue(def.word);
+
+  const maskedColloc = maskWordInText(def.collocation, def.word);
+  spellColloc.textContent = maskedColloc ? `真题搭配：${maskedColloc}` : '';
+  spellColloc.hidden = !maskedColloc;
+
+  spellInput.value = '';
+  spellInput.classList.remove('is-error', 'is-ok');
+  spellFeedback.textContent = '';
+  spellFeedback.classList.remove('is-error', 'is-ok');
+
+  setTimeout(() => spellInput?.focus(), 60);
+}
+
+function openSpellGate({ autoContinue = true } = {}) {
+  const pending = getPendingDuplicateCards();
+  if (!pending.length) return false;
+  zoomedCard = null;
+  dismissShowcaseCard();
+  spellAutoContinue = autoContinue;
+  spellGateModal.hidden = false;
+  renderSpellGate();
+  return true;
+}
+
+function closeSpellGate() {
+  if (!spellGateModal || spellGateModal.hidden) return;
+  spellGateModal.hidden = true;
+  activeSpellCard = null;
+}
+
+spellCloseBtn?.addEventListener('click', () => {
+  sound.call('click');
+  closeSpellGate();
+});
+
+spellBackdrop?.addEventListener('click', closeSpellGate);
+
+spellSpeakBtn?.addEventListener('click', () => {
+  if (activeSpellCard) speakWord(activeSpellCard.def.word);
+});
+
+spellReviewBtn?.addEventListener('click', () => {
+  const targetId = activeSpellCard?.def.id;
+  sound.call('click');
+  closeSpellGate();
+  if (targetId) {
+    binderScope = 'owned';
+    binderTier = 'all';
+    binderQuery = '';
+    if (binderSearch) binderSearch.value = '';
+    binderScopeTabs?.querySelectorAll('.binder-chip').forEach((b) => b.classList.toggle('active', b.dataset.scope === 'owned'));
+    binderTierTabs?.querySelectorAll('.binder-chip').forEach((b) => b.classList.toggle('active', b.dataset.tier === 'all'));
+    openBinder();
+    openWordDetail(targetId);
+  }
+});
+
+spellForm?.addEventListener('submit', (e) => {
+  e.preventDefault();
+  if (!activeSpellCard) return;
+  const typed = spellInput.value.trim().toLowerCase();
+  const expected = activeSpellCard.def.word.trim().toLowerCase();
+
+  if (typed === expected) {
+    sound.call('cardFlip', 'holo', 2);
+    activeSpellCard.spellPassed = true;
+    if (activeSpellCard.newBadgeEl) {
+      activeSpellCard.newBadgeEl.textContent = '✓ 已拼过';
+      activeSpellCard.newBadgeEl.classList.remove('dup-badge');
+      activeSpellCard.newBadgeEl.classList.add('dup-passed');
+    }
+    spellInput.classList.remove('is-error');
+    spellInput.classList.add('is-ok');
+    spellFeedback.textContent = `拼写正确！${activeSpellCard.def.word}`;
+    spellFeedback.classList.remove('is-error');
+    spellFeedback.classList.add('is-ok');
+    updateDockButtons();
+    setTimeout(() => renderSpellGate(), 420);
+  } else {
+    sound.call('ouch');
+    spellInput.classList.remove('is-ok', 'is-error');
+    void spellInput.offsetWidth;
+    spellInput.classList.add('is-error');
+    spellFeedback.textContent = '拼写有误！请重新拼写，或点击「📖 回词本复习」查看后再回来挑战';
+    spellFeedback.classList.remove('is-ok');
+    spellFeedback.classList.add('is-error');
+    spellInput.select();
+  }
+});
 
 function retractCardsAndEnterFreshPack() {
   if (isRetracting) return;
+  const pendingDups = getPendingDuplicateCards();
+  if (pendingDups.length > 0) {
+    openSpellGate({ autoContinue: true });
+    return;
+  }
   zoomedCard = null;
   dismissShowcaseCard();
   flipAllBtn.hidden = true;
