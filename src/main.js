@@ -12,7 +12,7 @@ import {
   matchUnitWords,
   normalizeUnitWord,
   getAllPackTiers,
-} from './cards-config.js?v=20261127d';
+} from './cards-config.js?v=20261127e';
 import { createSoundController } from './sound.js';
 
 function speakWord(word) {
@@ -115,7 +115,7 @@ const bodyLip = $('#bodyLip');
 const editionTag = $('#editionTag');
 const mascotSlot = $('#mascotSlot');
 
-// 初始化品牌文案
+// 初始化品牌文�?
 $('#brandLogo').textContent = PACK_BRAND.logo;
 $('#backLogo').textContent = PACK_BRAND.logo;
 $('#tearLabel').textContent = PACK_BRAND.tearHint;
@@ -132,7 +132,7 @@ muteBtn.addEventListener('click', () => {
   muteBtn.setAttribute('aria-pressed', String(nowMuted));
 });
 
-/* ---------- 舞台灯光主题切换（默认暗房聚光 / 可切换白昼展台） ---------- */
+/* ---------- 舞台灯光主题切换（默认暗房聚�?/ 可切换白昼展台） ---------- */
 const LIGHT_STORAGE_KEY = 'cet4-pack-lighting';
 function applyStudioLight(mode) {
   const next = mode === 'day' ? 'day' : 'dark';
@@ -159,7 +159,7 @@ const isCoarsePointer = window.matchMedia('(pointer: coarse)').matches;
 
 /* ---------- 图鉴存档与保底状态（localStorage 持久化） ---------- */
 const STORAGE_KEY = 'cet4-pack-binder-v1';
-const PITY_THRESHOLD = 3; // 每 3 包必出 压轴金卡 / 殿堂词王
+const PITY_THRESHOLD = 3; // �?3 包必�?压轴金卡 / 殿堂词王
 
 let selectedTierIndex = 0;
 function getActiveTier() {
@@ -224,11 +224,11 @@ function updateHud() {
   const isGodReady = luckArmed || Boolean(currentPackRoll?.isGodPack);
 
   if (isGodReady) {
-    pityTextEl.textContent = '欧皇全闪包';
+    pityTextEl.textContent = '欧皇全闪�?;
     pityBadge.classList.add('pity-ready');
     pityPips.forEach((pip) => pip.classList.add('active'));
   } else if (remaining === 1) {
-    pityTextEl.textContent = '本包必出金';
+    pityTextEl.textContent = '本包必出�?;
     pityBadge.classList.add('pity-ready');
     pityPips.forEach((pip) => pip.classList.add('active'));
   } else {
@@ -239,7 +239,7 @@ function updateHud() {
   }
 
   luckBtn.setAttribute('aria-pressed', String(luckArmed));
-  luckLabel.textContent = luckArmed ? '欧皇已装填' : '欧皇待命';
+  luckLabel.textContent = luckArmed ? '欧皇已装�? : '欧皇待命';
 }
 
 function showPullBanner(kicker, title, durationMs = 2900) {
@@ -252,7 +252,7 @@ function showPullBanner(kicker, title, durationMs = 2900) {
   }, durationMs);
 }
 
-/* ---------- 抽卡权重与欧皇包生成器 ---------- */
+/* ---------- 抽卡权重与欧皇包生成�?---------- */
 const POOL_BY_RARITY = {
   common: CARD_POOL.filter((c) => c.rarity === 'common'),
   rare: CARD_POOL.filter((c) => c.rarity === 'rare'),
@@ -302,7 +302,7 @@ function generatePackRoll({ forceGod = false } = {}) {
       defs = Array.from({ length: 5 }, () => pickFromRarity('holo'));
     }
   } else if (forceGod) {
-    // 欧皇全闪包：5 张全为 必考全息 / 压轴金卡 / 殿堂词王
+    // 欧皇全闪包：5 张全�?必考全�?/ 压轴金卡 / 殿堂词王
     const rarities = [
       'holo',
       'ultra',
@@ -312,7 +312,7 @@ function generatePackRoll({ forceGod = false } = {}) {
     ];
     defs = rarities.map(pickFromRarity);
   } else {
-    // 按当前所选卡包等级的 5 年真题频次权重出卡
+    // 按当前所选卡包等级的 5 年真题频次权重出�?
     defs = tier.weights.map((slotWeights, idx) => {
       if (idx === tier.weights.length - 1 && hitPity) {
         return pickFromRarity(rollRarityByWeights(tier.pityHit));
@@ -321,7 +321,7 @@ function generatePackRoll({ forceGod = false } = {}) {
     });
   }
 
-  // 打乱槽位但让最高罕偏向中间位置（第 2~4 槽）更有戏剧感
+  // 打乱槽位但让最高罕偏向中间位置（第 2~4 槽）更有戏剧�?
   const sorted = [...defs].sort((a, b) => RARITY_META[a.rarity].rank - RARITY_META[b.rarity].rank);
   const topCard = sorted.pop();
   const rest = sorted.sort(() => Math.random() - 0.5);
@@ -451,7 +451,7 @@ renderPackEmblem(getActiveTier(), false);
 const packEyes = [];
 const packPupils = [];
 
-/* ---------- 阻尼弹簧求解器 ---------- */
+/* ---------- 阻尼弹簧求解�?---------- */
 class SpringValue {
   constructor(initial = 0, response = 0.5, bounce = 0) {
     this.x = initial;
@@ -513,7 +513,7 @@ for (const sideSign of [-1, 1]) {
   }
 }
 
-/* ---------- 封口随机反光折痕与底部褶皱阴影 ---------- */
+/* ---------- 封口随机反光折痕与底部褶皱阴�?---------- */
 const inlineSvgUrl = (inner) =>
   `url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'>${inner}</svg>")`;
 
@@ -546,7 +546,7 @@ function randomizeFoilShading(styleTarget) {
   );
 }
 
-/* ---------- 96 段可偏折锯齿撕裂几何 + 12 段卷曲封条 ---------- */
+/* ---------- 96 段可偏折锯齿撕裂几何 + 12 段卷曲封�?---------- */
 const TEAR_BASE_Y = 10.6;
 const TEAR_SEGMENTS = 96;
 const STRIP_SLICES = isCoarsePointer ? 8 : 12;
@@ -624,7 +624,7 @@ const buildLipBand = (pts, dirSign) => [
   ...pts.slice().reverse().map((q) => [q[0], q[1] + dirSign * q[4]]),
 ];
 
-/* ---------- 舞台状态变量 ---------- */
+/* ---------- 舞台状态变�?---------- */
 const packPose = createSpringGroup({ x: 0, y: 0, rx: 0, ry: 0, rz: 0 }, 0.7, 0.28);
 const pupilOffset = createSpringGroup({ x: 0, y: 0 }, 0.18, 0.3);
 const tearState = {
@@ -754,7 +754,7 @@ function updateTearClips(p) {
   }
 }
 
-/* ---------- 袋口 32 道矢量彩虹流光 ---------- */
+/* ---------- 袋口 32 道矢量彩虹流�?---------- */
 const RAINBOW_PALETTE = ['#ff3d6e', '#ff8a3d', '#ffd34d', '#4fd9a0', '#4fb2ff', '#8b6cff', '#ff5cc8'];
 const RIBBON_COUNT = 32;
 const JET_ORIGIN_Y = 107.5;
@@ -951,7 +951,7 @@ function stepLightJet(dt) {
   }
 }
 
-/* ---------- Canvas 2D 纸屑、撕口火花与翻牌冲击波 ---------- */
+/* ---------- Canvas 2D 纸屑、撕口火花与翻牌冲击�?---------- */
 const CONFETTI_SHAPES = [new Path2D(), new Path2D(), new Path2D('M0-6 1.3-1.3 6 0 1.3 1.3 0 6-1.3 1.3-6 0-1.3-1.3Z')];
 CONFETTI_SHAPES[0].arc(0, 0, 4.4, 0, Math.PI * 2);
 CONFETTI_SHAPES[1].roundRect(-3.4, -6, 6.8, 12, 2);
@@ -1106,12 +1106,12 @@ function triggerStageImpact(rarity) {
   stageEl.classList.add(cls);
 }
 
-/* ---------- 摇一摇验包（拆封前透视最高稀有度气息） ---------- */
+/* ---------- 摇一摇验包（拆封前透视最高稀有度气息�?---------- */
 const PEEK_RARITY_NAMES = {
   common: '常规卡包',
-  rare: '稀有微光',
+  rare: '稀有微�?,
   holo: '全息虹彩',
-  ultra: '超稀有金光',
+  ultra: '超稀有金�?,
   secret: '秘藏幻彩神迹',
 };
 
@@ -1128,7 +1128,7 @@ function shakePackPeek() {
   const { maxRank, topRarity, isGodPack } = currentPackRoll;
   const auraColor = isGodPack ? 'rgba(255, 198, 58, 0.78)' : RARITY_META[topRarity].aura || 'rgba(130, 175, 255, 0.45)';
 
-  // 给卡包物理摇晃冲量
+  // 给卡包物理摇晃冲�?
   packPose.rz.v += (Math.random() < 0.5 ? -1 : 1) * (210 + maxRank * 35);
   packPose.x.v += (Math.random() < 0.5 ? -1 : 1) * 320;
   packPose.y.v -= 180;
@@ -1136,7 +1136,7 @@ function shakePackPeek() {
 
   sound.call('shake', maxRank);
 
-  // 点亮封口光晕与顶部缝隙星火
+  // 点亮封口光晕与顶部缝隙星�?
   packAura.style.setProperty('--peek-aura', auraColor);
   packAura.classList.add('active');
   clearTimeout(peekAuraTimer);
@@ -1160,7 +1160,7 @@ function shakePackPeek() {
   }
 
   const label = isGodPack ? '欧皇全闪气息' : PEEK_RARITY_NAMES[topRarity];
-  gestureHint.textContent = `验包感应：封口透出【${label}】· 拖动顶部撕开`;
+  gestureHint.textContent = `验包感应：封口透出�?{label}】�?拖动顶部撕开`;
   gestureHint.classList.remove('hidden');
 }
 
@@ -1175,14 +1175,14 @@ function stripChineseForFront(text) {
   return String(text || '')
     .replace(/[\u4e00-\u9fff（）()【】，。；：、…！？]+/g, ' ')
     .replace(/\s+/g, ' ')
-    .replace(/^[\s.;:,\-…/]+|[\s.;:,\-…/]+$/g, '')
+    .replace(/^[\s.;:,\-�?]+|[\s.;:,\-�?]+$/g, '')
     .trim();
 }
 
 function buildCardBackMarkup(cardDef) {
   const answerHtml = cardDef
     ? `<div class="card-back-answer">` +
-      `<div class="back-ans-top"><span class="back-ans-kicker">中文释义 · ANSWER</span><span class="back-ans-freq">${cardDef.freq5y}次</span></div>` +
+      `<div class="back-ans-top"><span class="back-ans-kicker">中文释义 · ANSWER</span><span class="back-ans-freq">${cardDef.freq5y}�?/span></div>` +
       `<div class="back-ans-word-box">` +
       `<strong class="back-ans-word">${cardDef.word}</strong>` +
       `<div class="back-ans-ipa-row"><span class="back-ans-ipa">${cardDef.phonetic}</span><button class="speak-btn" type="button" data-speak="${cardDef.word}" aria-label="朗读 ${cardDef.word}">🔊</button></div>` +
@@ -1195,7 +1195,7 @@ function buildCardBackMarkup(cardDef) {
       `<p class="back-ans-colloc">${cardDef.collocation || ''}</p>` +
       `<p class="back-ans-example">${cardDef.example || ''}</p>` +
       `</div>` +
-      `<span class="back-ans-flip-hint">点击翻回英文面 ↻</span>` +
+      `<span class="back-ans-flip-hint">点击翻回英文�?�?/span>` +
       `</div>`
     : '';
 
@@ -1213,8 +1213,8 @@ function buildCardBackMarkup(cardDef) {
     `<path d="M100 62 L110 122 L170 132 L110 142 L100 202 L90 142 L30 132 L90 122 Z" fill="currentColor" fill-opacity="0.07" stroke="currentColor" stroke-opacity="0.36" stroke-width="0.85"/>` +
     `<path d="M100 84 L106 126 L148 132 L106 138 L100 180 L94 138 L52 132 L94 126 Z" fill="none" stroke="currentColor" stroke-opacity="0.28" stroke-width="0.7"/>` +
     `</svg>` +
-    `<div class="card-back-crest"><span class="card-back-gem">◆</span></div>` +
-    `<span class="card-back-top">CET-4 · 2021–2025</span>` +
+    `<div class="card-back-crest"><span class="card-back-gem">�?/span></div>` +
+    `<span class="card-back-top">CET-4 · 2021�?025</span>` +
     `<span class="card-back-sub">5Y FREQUENCY ARCHIVE</span>` +
     `</div>` +
     answerHtml +
@@ -1227,6 +1227,9 @@ function buildCardMarkup(cardDef, { foilVariant = null, showNew = false } = {}) 
   const back = buildCardBackMarkup(cardDef);
   const stampHtml = foilVariant ? `<span class="foil-stamp">${foilVariant.label}</span>` : '';
   const newHtml = showNew ? `<span class="new-badge">NEW</span>` : `<span class="new-badge" hidden>NEW</span>`;
+  const frontColloc = stripChineseForFront(cardDef.collocation) || `${cardDef.pos} ${cardDef.word}`;
+  const hasChineseInExample = /[\u4e00-\u9fff]/.test(cardDef.example || '');
+  const frontExample = hasChineseInExample ? '点击卡片翻面查看中文释义 �? : cardDef.example;
 
   return (
     edges +
@@ -1237,7 +1240,7 @@ function buildCardMarkup(cardDef, { foilVariant = null, showNew = false } = {}) 
     `<div class="art-window vocab-window">` +
     `<i class="art-vignette"></i>` +
     `<div class="vocab-top-meta">` +
-    `<span class="vocab-freq-pill">近5年 <b>${cardDef.freq5y}</b> 次</span>` +
+    `<span class="vocab-freq-pill">�?�?<b>${cardDef.freq5y}</b> �?/span>` +
     `<span class="vocab-focus-tag">${cardDef.examFocus}</span>` +
     `</div>` +
     `<div class="vocab-hero">` +
@@ -1248,16 +1251,16 @@ function buildCardMarkup(cardDef, { foilVariant = null, showNew = false } = {}) 
     `<button class="speak-btn" type="button" data-speak="${cardDef.word}" aria-label="朗读 ${cardDef.word}" title="点击发音">🔊</button>` +
     `</div>` +
     `</div>` +
-    `<div class="vocab-collocation">${cardDef.collocation}</div>` +
+    `<div class="vocab-collocation">${frontColloc}</div>` +
     `</div>` +
     `<i class="foil-holo"></i>` +
     `<i class="foil-glare"></i>` +
     `<div class="card-plaque vocab-plaque">` +
     `<div class="card-head-row">` +
-    `<b class="card-title vocab-meaning">${cardDef.meaning}</b>` +
+    `<b class="card-title vocab-flip-prompt">点击翻面看释�?�?/b>` +
     `<span class="card-tag">${cardDef.tag}</span>` +
     `</div>` +
-    `<p class="card-trait vocab-example">${cardDef.example}</p>` +
+    `<p class="card-trait vocab-example">${frontExample}</p>` +
     `<div class="card-foot-row">` +
     `<span class="card-serial">NO. ${cardDef.serial}</span>` +
     `<span class="card-rarity"><i class="rarity-gems">${cardDef.rarityMark}</i> ${cardDef.rarityLabel}</span>` +
@@ -1337,7 +1340,7 @@ function updateDockButtons() {
   } else if (pendingDups.length > 0) {
     flipAllBtn.hidden = true;
     againBtn.hidden = false;
-    againBtn.textContent = `✍️ 拼写解锁下一包 (${pendingDups.length})`;
+    againBtn.textContent = `✍️ 拼写解锁下一�?(${pendingDups.length})`;
     againBtn.classList.remove('secondary');
     againBtn.classList.add('primary', 'spell-locked');
     gestureHint.textContent = `抽到 ${pendingDups.length} 张重复卡 · 拼写通过后才可拆下一包（不会可回词本复习）`;
@@ -1345,10 +1348,10 @@ function updateDockButtons() {
   } else {
     flipAllBtn.hidden = true;
     againBtn.hidden = false;
-    againBtn.textContent = '收纳入册 · 下一包';
+    againBtn.textContent = '收纳入册 · 下一�?;
     againBtn.classList.remove('secondary', 'spell-locked');
     againBtn.classList.add('primary');
-    gestureHint.textContent = '全部已自动存入词本 · 点卡片 3D 放大跟读，或点「收纳入册 · 下一包」收回';
+    gestureHint.textContent = '点卡片可正反翻面查看中文释义 · �?🔊 跟读发音 · 点「收纳入�?· 下一包」收�?;
     gestureHint.classList.remove('hidden');
   }
 }
@@ -1372,7 +1375,7 @@ function flipCard(cardObj, { silentBanner = false } = {}) {
     cardObj.isDuplicate = true;
     cardObj.spellPassed = false;
     if (cardObj.newBadgeEl) {
-      cardObj.newBadgeEl.textContent = '重复 · 待拼写';
+      cardObj.newBadgeEl.textContent = '重复 · 待拼�?;
       cardObj.newBadgeEl.classList.add('dup-badge');
       cardObj.newBadgeEl.classList.remove('dup-passed');
       cardObj.newBadgeEl.hidden = false;
@@ -1381,7 +1384,7 @@ function flipCard(cardObj, { silentBanner = false } = {}) {
 
   cardObj.el.setAttribute(
     'aria-label',
-    `${def.name}，${def.rarityLabel}${foilVariant ? ' · ' + foilVariant.label : ''}，编号 ${def.serial}。点击可放大检视。`
+    `${def.name}�?{def.rarityLabel}${foilVariant ? ' · ' + foilVariant.label : ''}，编�?${def.serial}。点击可放大检视。`
   );
 
   cardObj.flip.configure(rank >= 4 ? 0.58 : 0.44, 0.25);
@@ -1402,7 +1405,7 @@ function flipCard(cardObj, { silentBanner = false } = {}) {
   if (!silentBanner && rank >= 4) {
     showPullBanner(
       def.rarity === 'secret' ? 'MYTHIC CET-4 WORD' : 'ULTRA FREQUENCY HIT',
-      `${def.rarity === 'secret' ? '殿堂词王' : '压轴金卡'} · ${def.word}（近5年 ${def.freq5y} 次）`
+      `${def.rarity === 'secret' ? '殿堂词王' : '压轴金卡'} · ${def.word}（近5�?${def.freq5y} 次）`
     );
   }
 
@@ -1429,7 +1432,7 @@ function spawnPackCards() {
     el.style.setProperty('--aura-color', meta.aura);
     el.innerHTML = buildCardMarkup(def, { foilVariant });
     el.setAttribute('role', 'button');
-    el.setAttribute('aria-label', '未翻开的神秘卡牌，点击翻开揭晓。');
+    el.setAttribute('aria-label', '未翻开的神秘卡牌，点击翻开揭晓�?);
     el.style.zIndex = String(entries.length - idx);
     el.tabIndex = 0;
 
@@ -1490,8 +1493,15 @@ function spawnPackCards() {
         return;
       }
       if (clockSec - cardObj.flippedAt < 0.24) return;
-      sound.call('click');
-      zoomedCard = zoomedCard === cardObj ? null : cardObj;
+      cardObj.showingAnswer = !cardObj.showingAnswer;
+      cardObj.flippedAt = clockSec;
+      sound.call('cardFlip', 'common', cardObj.slot);
+      cardObj.flip.configure(0.42, 0.22);
+      cardObj.flip.to = cardObj.showingAnswer ? 180 : 0;
+      if (prefersReducedMotion) {
+        cardObj.flip.x = cardObj.showingAnswer ? 180 : 0;
+      }
+      cardObj.el.classList.toggle('showing-answer', cardObj.showingAnswer);
     });
 
     return cardObj;
@@ -1517,7 +1527,7 @@ function spawnPackCards() {
 function scheduleCardAutoFlipIfCommon(c) {
   if (c.autoFlipScheduled) return;
   c.autoFlipScheduled = true;
-  // 普通无异画卡自动轻盈翻开，把交互焦点留给发光高罕悬念卡
+  // 普通无异画卡自动轻盈翻开，把交互焦点留给发光高罕悬念�?
   if (RARITY_META[c.def.rarity].autoFlip && !c.foilVariant) {
     setTimeout(() => {
       if (cards.includes(c) && !c.revealed) {
@@ -1626,7 +1636,7 @@ function hitTestHoveredCard() {
   return picked;
 }
 
-/* ---------- 图鉴弹窗渲染与 3D 独立检视 ---------- */
+/* ---------- 图鉴弹窗渲染�?3D 独立检�?---------- */
 function spawnShowcaseCard(def, foilLabel = null) {
   dismissShowcaseCard();
   const foilVariant = FOIL_VARIANTS.find((f) => f.label === foilLabel) || null;
@@ -1715,14 +1725,14 @@ function renderBinderGrid() {
   const ownedEntries = Object.values(binderState.owned);
   const unlockedCount = ownedEntries.length;
   const masteredCount = ownedEntries.filter((r) => r.mastered).length;
-  binderStatsText.textContent = `已收录 ${unlockedCount} / ${CARD_POOL.length} · 已掌握 ${masteredCount} 词 · 已拆 ${binderState.packsOpened} 包`;
+  binderStatsText.textContent = `已收�?${unlockedCount} / ${CARD_POOL.length} · 已掌�?${masteredCount} �?· 已拆 ${binderState.packsOpened} 包`;
 
   const filtered = getFilteredBinderDefs();
   if (!filtered.length) {
     const emptyMsg =
       binderScope === 'owned' && unlockedCount === 0
-        ? '还没有收录词卡，先拆开一包四级词卡，或点击上方「全词库 (4544)」提前浏览全部词汇。'
-        : '当前筛选条件下暂无匹配词卡。';
+        ? '还没有收录词卡，先拆开一包四级词卡，或点击上方「全词库 (4544)」提前浏览全部词汇�?
+        : '当前筛选条件下暂无匹配词卡�?;
     binderGrid.innerHTML = `<div class="binder-empty">${emptyMsg}</div>`;
     binderMoreWrap.hidden = true;
     return;
@@ -1749,11 +1759,11 @@ function renderBinderGrid() {
         <span class="binder-word-ipa">${unlocked ? def.phonetic : `5年考频 ${def.freq5y} 次`}</span>
         ${unlocked ? `<div class="binder-card-actions">
           <button class="binder-mini-btn" type="button" data-binder-speak="${def.word}" title="朗读发音">🔊</button>
-          <button class="binder-mini-btn master-btn ${mastered ? 'is-mastered' : ''}" type="button" data-master-id="${def.id}" title="标记掌握状态">${mastered ? '✓ 已掌握' : '记住了'}</button>
-        </div>` : '<span class="binder-lock-tag">未抽中</span>'}
+          <button class="binder-mini-btn master-btn ${mastered ? 'is-mastered' : ''}" type="button" data-master-id="${def.id}" title="标记掌握状�?>${mastered ? '�?已掌�? : '记住�?}</button>
+        </div>` : '<span class="binder-lock-tag">未抽�?/span>'}
       </div>
       <div class="binder-plaque">
-        <span class="binder-meta-name">${unlocked ? `${def.pos} ${def.meaning}` : '未解锁词卡'}</span>
+        <span class="binder-meta-name">${unlocked ? `${def.pos} ${def.meaning}` : '未解锁词�?}</span>
         <div class="binder-meta-sub">
           <span>NO. ${def.serial}</span>
           <span>${def.rarityMark}</span>
@@ -1765,7 +1775,7 @@ function renderBinderGrid() {
   const remaining = filtered.length - slice.length;
   if (remaining > 0) {
     binderMoreWrap.hidden = false;
-    binderMoreBtn.textContent = `加载更多（剩余 ${remaining} 词）`;
+    binderMoreBtn.textContent = `加载更多（剩�?${remaining} 词）`;
   } else {
     binderMoreWrap.hidden = true;
   }
@@ -1845,10 +1855,10 @@ importBinderInput?.addEventListener('change', async () => {
       saveBinderState();
       updateHud();
       renderBinderGrid();
-      showPullBanner('VOCAB ARCHIVE RESTORED', `已恢复 ${Object.keys(binderState.owned).length} 个已收录词卡`);
+      showPullBanner('VOCAB ARCHIVE RESTORED', `已恢�?${Object.keys(binderState.owned).length} 个已收录词卡`);
     }
   } catch {
-    showPullBanner('IMPORT FAILED', '词本文件格式无效，请选择有效的 JSON 备份');
+    showPullBanner('IMPORT FAILED', '词本文件格式无效，请选择有效�?JSON 备份');
   }
   importBinderInput.value = '';
 });
@@ -1884,7 +1894,7 @@ function renderWordDetail(def) {
 
   wordDetailCard.style.setProperty('--detail-win', def.windowBg);
   wordDetailCard.style.setProperty('--detail-edge', def.edgeColor);
-  detailFreq.textContent = `近5年 ${def.freq5y} 次`;
+  detailFreq.textContent = `�?�?${def.freq5y} 次`;
   detailRarity.textContent = `${def.rarityMark} ${def.rarityLabel}`;
   detailPos.textContent = def.pos;
   detailWord.textContent = def.word;
@@ -1894,7 +1904,7 @@ function renderWordDetail(def) {
   detailCollocation.textContent = def.collocation;
   detailExample.textContent = def.example;
 
-  detailMasterBtn.textContent = mastered ? '✓ 已掌握' : rec ? '记住了' : '收录并标记掌握';
+  detailMasterBtn.textContent = mastered ? '�?已掌�? : rec ? '记住�? : '收录并标记掌�?;
   detailMasterBtn.classList.toggle('is-mastered', mastered);
   detailPrevBtn.disabled = activeDetailIdx <= 0;
   detailNextBtn.disabled = activeDetailIdx < 0 || activeDetailIdx >= activeDetailList.length - 1;
@@ -2012,13 +2022,13 @@ binderGrid.addEventListener('click', (e) => {
   openWordDetail(slotEl.dataset.cardId);
 });
 
-/* ---------- 欧皇包武装切换 ---------- */
+/* ---------- 欧皇包武装切�?---------- */
 luckBtn.addEventListener('click', (e) => {
   e.stopPropagation();
   sound.call('click');
   luckArmed = !luckArmed;
 
-  // 若当前卡包尚未开始撕裂，实时切换当前卡包内容与流光，并触发 360° 炫金觉醒翻转
+  // 若当前卡包尚未开始撕裂，实时切换当前卡包内容与流光，并触�?360° 炫金觉醒翻转
   if ((stageState === 'idle' || stageState === 'enter') && tearState.p.to === 0) {
     currentPackRoll = generatePackRoll({ forceGod: luckArmed });
     syncPackGodVisual();
@@ -2103,7 +2113,7 @@ tierSelector?.addEventListener('click', (e) => {
       packPose.ry.to = 0;
       squeezeSpring.v += 8;
     }
-    gestureHint.textContent = `已切换至【${tier.label} · 5年考频 ${tier.freqRange}】· 拖动封口撕开`;
+    gestureHint.textContent = `已切换至�?{tier.label} · 5年考频 ${tier.freqRange}】�?拖动封口撕开`;
     gestureHint.classList.remove('hidden');
   } else {
     retractCardsAndEnterFreshPack();
@@ -2123,7 +2133,7 @@ function maskWordInText(text, word) {
 function buildLetterClue(word) {
   if (word.length <= 2) return `${word.length} 个字母`;
   const mid = Array.from({ length: word.length - 2 }, () => '_').join(' ');
-  return `提示：${word.length} 个字母 · ${word[0]} ${mid} ${word[word.length - 1]}`;
+  return `提示�?{word.length} 个字�?· ${word[0]} ${mid} ${word[word.length - 1]}`;
 }
 
 function renderSpellGate() {
@@ -2144,14 +2154,14 @@ function renderSpellGate() {
   const totalDups = cards.filter((c) => c.revealed && c.isDuplicate).length;
   const doneDups = totalDups - pending.length;
 
-  spellProgress.textContent = `重复卡拼写挑战 · 第 ${doneDups + 1} / ${totalDups} 词`;
+  spellProgress.textContent = `重复卡拼写挑�?· �?${doneDups + 1} / ${totalDups} 词`;
   spellPos.textContent = def.pos;
-  spellFreq.textContent = `近5年 ${def.freq5y} 次`;
+  spellFreq.textContent = `�?�?${def.freq5y} 次`;
   spellMeaning.textContent = def.meaning;
   spellClue.textContent = buildLetterClue(def.word);
 
   const maskedColloc = maskWordInText(def.collocation, def.word);
-  spellColloc.textContent = maskedColloc ? `真题搭配：${maskedColloc}` : '';
+  spellColloc.textContent = maskedColloc ? `真题搭配�?{maskedColloc}` : '';
   spellColloc.hidden = !maskedColloc;
 
   spellInput.value = '';
@@ -2216,13 +2226,13 @@ spellForm?.addEventListener('submit', (e) => {
     sound.call('cardFlip', 'holo', 2);
     activeSpellCard.spellPassed = true;
     if (activeSpellCard.newBadgeEl) {
-      activeSpellCard.newBadgeEl.textContent = '✓ 已拼过';
+      activeSpellCard.newBadgeEl.textContent = '�?已拼�?;
       activeSpellCard.newBadgeEl.classList.remove('dup-badge');
       activeSpellCard.newBadgeEl.classList.add('dup-passed');
     }
     spellInput.classList.remove('is-error');
     spellInput.classList.add('is-ok');
-    spellFeedback.textContent = `拼写正确！${activeSpellCard.def.word}`;
+    spellFeedback.textContent = `拼写正确�?{activeSpellCard.def.word}`;
     spellFeedback.classList.remove('is-error');
     spellFeedback.classList.add('is-ok');
     updateDockButtons();
@@ -2232,7 +2242,7 @@ spellForm?.addEventListener('submit', (e) => {
     spellInput.classList.remove('is-ok', 'is-error');
     void spellInput.offsetWidth;
     spellInput.classList.add('is-error');
-    spellFeedback.textContent = '拼写有误！请重新拼写，或点击「📖 回词本复习」查看后再回来挑战';
+    spellFeedback.textContent = '拼写有误！请重新拼写，或点击「�?回词本复习」查看后再回来挑�?;
     spellFeedback.classList.remove('is-ok');
     spellFeedback.classList.add('is-error');
     spellInput.select();
@@ -2322,7 +2332,7 @@ function enterFreshPack() {
   syncPackGodVisual();
   updateHud();
 
-  gestureHint.textContent = `当前【${tier.label} · ${tier.freqRange}】· 按住封口横向拖动撕开`;
+  gestureHint.textContent = `当前�?{tier.label} · ${tier.freqRange}】�?按住封口横向拖动撕开`;
   gestureHint.classList.remove('hidden');
   shakeBtn.hidden = false;
   flipAllBtn.hidden = true;
@@ -2420,7 +2430,7 @@ function triggerPackBurst() {
   grabZone.disabled = true;
 
   if (currentPackRoll.isGodPack) {
-    showPullBanner('GOD PACK TRIGGERED', '欧皇全闪包降临 · 5 张全高罕悬念卡', 3600);
+    showPullBanner('GOD PACK TRIGGERED', '欧皇全闪包降�?· 5 张全高罕悬念�?, 3600);
   }
 
   liveStatus.textContent = `${currentTheme.name} 卡包已拆开，点击发光卡背揭晓稀有卡牌。`;
@@ -2600,7 +2610,7 @@ window.addEventListener('pointermove', (e) => {
   pointer.inside = true;
   pointer.isTouch = e.pointerType !== 'mouse';
 
-  // 未拆封时快速左右晃动指针自动触发摇包验包
+  // 未拆封时快速左右晃动指针自动触发摇包验�?
   if (stageState === 'idle' && !dragSession && tearState.p.to === 0 && binderModal.hidden) {
     if (vx > 34) {
       pointerShakeEnergy += vx;
@@ -2690,7 +2700,7 @@ againBtn.addEventListener('click', (e) => {
   if (openedByKeyboard) grabZone.focus();
 });
 
-/* ---------- 主渲染循环 ---------- */
+/* ---------- 主渲染循�?---------- */
 function tick(nowMs) {
   const dt = Math.min(0.05, (nowMs - lastFrameMs) / 1000);
   lastFrameMs = nowMs;
@@ -2729,7 +2739,7 @@ function tick(nowMs) {
     if (motionScale && !isBeingTorn) triggerBlink(packEyes);
   }
 
-  // 吉祥物瞳孔跟随指针
+  // 吉祥物瞳孔跟随指�?
   {
     const dx = pointer.x - (window.innerWidth / 2 + packPose.x.x);
     const dy = pointer.y - (window.innerHeight / 2 + packPose.y.x - packHeight * 0.02);
@@ -2739,7 +2749,7 @@ function tick(nowMs) {
     pupilOffset.y.to = (dy / dist) * maxShift;
   }
 
-  // 240Hz 子步进更新全部弹簧
+  // 240Hz 子步进更新全部弹�?
   const allSprings = [
     ...Object.values(packPose),
     ...Object.values(pupilOffset),
@@ -2923,7 +2933,7 @@ function tick(nowMs) {
       p.y.v = (-rand(1260, 1450) * packHeight) / 420;
     }
 
-    // 翻面跨过 90 度瞬间切换正反面显示与答案背面就绪状态
+    // 翻面跨过 90 度瞬间切换正反面显示与答案背面就绪状�?
     if (!c.frontShown && c.flip.x < 90) {
       c.frontShown = true;
       c.el.classList.add('front-visible', 'answer-ready');
@@ -2963,7 +2973,7 @@ function tick(nowMs) {
 
       const f = c.fan;
       const idleWave = clockSec * 0.8 + c.idx * 1.9;
-      // 未翻开高罕卡在悬停时带有细微蓄力震颤
+      // 未翻开高罕卡在悬停时带有细微蓄力震�?
       const suspenseTremor =
         !c.revealed && active && motionScale && RARITY_META[c.def.rarity].rank >= 3
           ? Math.sin(clockSec * 44) * (RARITY_META[c.def.rarity].rank - 1.5) * 0.55
@@ -3020,7 +3030,7 @@ function tick(nowMs) {
     }
   }
 
-  // 图鉴独立 3D 展示卡更新
+  // 图鉴独立 3D 展示卡更�?
   if (showcaseCard) {
     const sp = showcaseCard.pose;
     const active = hoveredTarget === showcaseCard;
@@ -3042,7 +3052,7 @@ function tick(nowMs) {
     if (openedByKeyboard) (flipAllBtn.hidden ? againBtn : flipAllBtn).focus();
   }
 
-  // 绘制纸屑、火花与翻牌冲击波
+  // 绘制纸屑、火花与翻牌冲击�?
   if (confettiDirty) {
     ctx2d.setTransform(1, 0, 0, 1, 0, 0);
     ctx2d.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
@@ -3054,7 +3064,7 @@ function tick(nowMs) {
   const originY = window.innerHeight * 0.4;
   const deg = Math.PI / 180;
 
-  // 1. 冲击波扩散光环
+  // 1. 冲击波扩散光�?
   if (shockRings.length) {
     ctx2d.setTransform(dpr, 0, 0, dpr, 0, 0);
     shockRings = shockRings.filter((ring) => {
@@ -3077,7 +3087,7 @@ function tick(nowMs) {
     });
   }
 
-  // 2. 四芒星火花粒子
+  // 2. 四芒星火花粒�?
   if (sparkParticles.length) {
     sparkParticles = sparkParticles.filter((sp) => {
       sp.age += dt;
@@ -3101,7 +3111,7 @@ function tick(nowMs) {
     });
   }
 
-  // 3. 3D 翻滚彩纸屑
+  // 3. 3D 翻滚彩纸�?
   confettiBits = confettiBits.filter((b) => {
     if (b.age === undefined || (b.age += dt) < 0) return true;
     if (b.insidePouch) {
@@ -3205,24 +3215,24 @@ requestAnimationFrame(tick);
           (u) => `
             <button class="studio-unit-item ${u.id === editingUnitId ? 'active' : ''}" type="button" data-unit-id="${u.id}">
               <strong>${esc(u.name)}</strong>
-              <span>${esc(u.tag)} · ${(u.words || []).length} 词</span>
+              <span>${esc(u.tag)} · ${(u.words || []).length} �?/span>
             </button>
           `
         ).join('')
-      : `<div class="studio-empty">暂无自定义单元，点上方「＋ 新建单元」开始备课</div>`;
+      : `<div class="studio-empty">暂无自定义单元，点上方「＋ 新建单元」开始备�?/div>`;
   }
 
   function renderDraftWords() {
-    unitWordCount.textContent = `当前单元共 ${draftWords.length} 词`;
+    unitWordCount.textContent = `当前单元�?${draftWords.length} 词`;
     if (!draftWords.length) {
-      unitDraftWords.innerHTML = `<div class="studio-empty">在上方粘贴本单元英文单词后点「智能匹配词库并加入」，或点「＋ 手动添加词条」</div>`;
+      unitDraftWords.innerHTML = `<div class="studio-empty">在上方粘贴本单元英文单词后点「智能匹配词库并加入」，或点「＋ 手动添加词条�?/div>`;
       return;
     }
     unitDraftWords.innerHTML = draftWords.map(
       (w, idx) => `
         <div class="studio-draft-row" data-idx="${idx}">
           <input class="studio-in" data-field="word" value="${esc(w.word)}" placeholder="英文单词">
-          <input class="studio-in" data-field="pos" value="${esc(w.pos)}" placeholder="词性">
+          <input class="studio-in" data-field="pos" value="${esc(w.pos)}" placeholder="词�?>
           <input class="studio-in" data-field="meaning" value="${esc(w.meaning)}" placeholder="中文释义">
           <select class="studio-in" data-field="rarity">
             <option value="common" ${w.rarity === 'common' ? 'selected' : ''}>基石</option>
@@ -3231,7 +3241,7 @@ requestAnimationFrame(tick);
             <option value="ultra" ${w.rarity === 'ultra' ? 'selected' : ''}>金卡</option>
             <option value="secret" ${w.rarity === 'secret' ? 'selected' : ''}>词王</option>
           </select>
-          <button class="studio-del" type="button" data-del-idx="${idx}" title="移除">✕</button>
+          <button class="studio-del" type="button" data-del-idx="${idx}" title="移除">�?/button>
         </div>
       `
     ).join('');
@@ -3350,7 +3360,7 @@ requestAnimationFrame(tick);
   unitSaveUseBtn?.addEventListener('click', () => {
     const valid = draftWords.filter((w) => String(w.word || '').trim().length > 0);
     if (!valid.length) {
-      showPullBanner('NOTICE', '请先为该单元添加至少 1 个单词', 2000);
+      showPullBanner('NOTICE', '请先为该单元添加至少 1 个单�?, 2000);
       return;
     }
     sound.call('cardFlip', 'holo', 2);
@@ -3381,11 +3391,11 @@ requestAnimationFrame(tick);
         packPose.ry.to = 0;
         squeezeSpring.v += 8;
       }
-      gestureHint.textContent = `已切换至【${tier.label} · ${tier.freqRange}】· 拖动封口撕开`;
+      gestureHint.textContent = `已切换至�?{tier.label} · ${tier.freqRange}】�?拖动封口撕开`;
     } else {
       retractCardsAndEnterFreshPack();
     }
-    showPullBanner('UNIT PACK READY', `已保存并切换至【${saved.name}】（共 ${valid.length} 词）`, 2400);
+    showPullBanner('UNIT PACK READY', `已保存并切换至�?{saved.name}】（�?${valid.length} 词）`, 2400);
   });
 
   unitDeleteBtn?.addEventListener('click', () => {
@@ -3426,10 +3436,10 @@ requestAnimationFrame(tick);
         for (const u of arr) upsertCustomUnit(u);
         renderTierSelector();
         renderUnitList();
-        showPullBanner('UNITS IMPORTED', `已导入 ${arr.length} 个课堂单元卡包`, 2400);
+        showPullBanner('UNITS IMPORTED', `已导�?${arr.length} 个课堂单元卡包`, 2400);
       }
     } catch {
-      showPullBanner('IMPORT FAILED', '单元包 JSON 格式无效', 2200);
+      showPullBanner('IMPORT FAILED', '单元�?JSON 格式无效', 2200);
     }
     importUnitsInput.value = '';
   });

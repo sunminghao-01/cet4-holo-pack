@@ -1,32 +1,32 @@
 /**
- * 大学英语四级（CET-4）全词库（4,544 词）近5年（2021–2025）真题词频分层配置
+ * 大学英语四级（CET-4）全词库�?,544 词）�?年（2021�?025）真题词频分层配�?
  *
- * 稀有度 ↔ 近5年真题考察频次映射：
- * - common (常考基石): 2–9 次
- * - rare   (高频核心): 10–17 次
- * - holo   (必考全息): 18–26 次
- * - ultra  (压轴金卡): 27–37 次
- * - secret (殿堂词王): 38–46+ 次
+ * 稀有度 �?�?年真题考察频次映射�?
+ * - common (常考基�?: 2�? �?
+ * - rare   (高频核心): 10�?7 �?
+ * - holo   (必考全�?: 18�?6 �?
+ * - ultra  (压轴金卡): 27�?7 �?
+ * - secret (殿堂词王): 38�?6+ �?
  */
 
 export const PACK_BRAND = {
   logo: 'CET-4',
-  seriesCode: '2021–2025 · 5Y FREQ',
-  tearHint: '◀ TEAR SEAL ⟶',
+  seriesCode: '2021�?025 · 5Y FREQ',
+  tearHint: '◀ TEAR SEAL �?,
   footerLeft: 'CET-4 FULL CORPUS // 4,544 WORDS',
   footerRight: '5 VOCAB CARDS',
   microSpec: 'COMPLETE CET-4 SYLLABUS · 5Y EXAM FREQUENCY',
   backHeadline: '4,544 Full CET-4 Words\nGraded by 5-Year Exam Frequency',
-  backSpec: 'AUTHENTIC FOIL STUDY PACK · 2021–2025',
+  backSpec: 'AUTHENTIC FOIL STUDY PACK · 2021�?025',
 };
 
 export const PACK_TIERS = [
   {
     id: 'foundation',
     tierRoman: 'TIER I',
-    label: '基础夯实包',
-    freqRange: '2–17 次',
-    subtitle: '常考基石 + 高频核心',
+    label: '基础夯实�?,
+    freqRange: '2�?7 �?,
+    subtitle: '常考基�?+ 高频核心',
     code: 'LV1-BASE',
     color: '#1b499e',
     highlight: '#79b0ff',
@@ -45,9 +45,9 @@ export const PACK_TIERS = [
   {
     id: 'core',
     tierRoman: 'TIER II',
-    label: '真题核心包',
-    freqRange: '10–26 次',
-    subtitle: '高频核心 + 必考全息',
+    label: '真题核心�?,
+    freqRange: '10�?6 �?,
+    subtitle: '高频核心 + 必考全�?,
     code: 'LV2-CORE',
     color: '#5a28c9',
     highlight: '#bc96ff',
@@ -66,9 +66,9 @@ export const PACK_TIERS = [
   {
     id: 'sprint',
     tierRoman: 'TIER III',
-    label: '压轴冲刺包',
-    freqRange: '18–37 次',
-    subtitle: '必考全息 + 压轴金卡',
+    label: '压轴冲刺�?,
+    freqRange: '18�?7 �?,
+    subtitle: '必考全�?+ 压轴金卡',
     code: 'LV3-APEX',
     color: '#b82534',
     highlight: '#ff9068',
@@ -87,8 +87,8 @@ export const PACK_TIERS = [
   {
     id: 'mythic',
     tierRoman: 'TIER IV',
-    label: '词王典藏包',
-    freqRange: '27–46+ 次',
+    label: '词王典藏�?,
+    freqRange: '27�?6+ �?,
     subtitle: '全闪压轴金卡 + 殿堂词王',
     code: 'LV4-KING',
     color: '#1b1f30',
@@ -118,17 +118,17 @@ export const PACK_THEMES = PACK_TIERS.map((t) => ({
 export const RARITY_KEYS = ['common', 'rare', 'holo', 'ultra', 'secret'];
 
 export const RARITY_META = {
-  common: { rank: 1, aura: 'rgba(148, 190, 255, 0.25)', shockColor: '#cfe2ff', autoFlip: true, cn: '常考基石' },
+  common: { rank: 1, aura: 'rgba(148, 190, 255, 0.25)', shockColor: '#cfe2ff', autoFlip: true, cn: '常考基�? },
   rare:   { rank: 2, aura: '#7c6bff', shockColor: '#9b8cff', autoFlip: false, cn: '高频核心' },
-  holo:   { rank: 3, aura: '#3ad8ff', shockColor: '#5ce6ff', autoFlip: false, cn: '必考全息' },
+  holo:   { rank: 3, aura: '#3ad8ff', shockColor: '#5ce6ff', autoFlip: false, cn: '必考全�? },
   ultra:  { rank: 4, aura: '#ffbe2e', shockColor: '#ffd454', autoFlip: false, cn: '压轴金卡' },
   secret: { rank: 5, aura: '#ff5cd6', shockColor: '#ff7ae6', autoFlip: false, cn: '殿堂词王' },
 };
 
 const TIER_STYLES = {
   common: {
-    rarityMark: '◆',
-    rarityLabel: '常考基石 · BASE',
+    rarityMark: '�?,
+    rarityLabel: '常考基�?· BASE',
     palettes: [
       {
         frameBg: 'linear-gradient(155deg, #dbe6f2 0%, #aebfd4 48%, #7388a1 100%)',
@@ -167,8 +167,8 @@ const TIER_STYLES = {
     ],
   },
   holo: {
-    rarityMark: '◆◆◆',
-    rarityLabel: '必考全息 · HOLO',
+    rarityMark: '◆◆�?,
+    rarityLabel: '必考全�?· HOLO',
     palettes: [
       {
         frameBg: 'linear-gradient(155deg, #214e8a 0%, #112854 48%, #08122e 100%)',
@@ -187,7 +187,7 @@ const TIER_STYLES = {
     ],
   },
   ultra: {
-    rarityMark: '★',
+    rarityMark: '�?,
     rarityLabel: '压轴金卡 · ULTRA',
     palettes: [
       {
@@ -200,7 +200,7 @@ const TIER_STYLES = {
     ],
   },
   secret: {
-    rarityMark: '✦✦✦',
+    rarityMark: '✦✦�?,
     rarityLabel: '殿堂词王 · SECRET',
     palettes: [
       {
@@ -214,7 +214,7 @@ const TIER_STYLES = {
   },
 };
 
-const corpusResp = await fetch(new URL('./cet4-corpus.json?v=20261127d', import.meta.url));
+const corpusResp = await fetch(new URL('./cet4-corpus.json?v=20261127e', import.meta.url));
 const rawTuples = await corpusResp.json();
 const totalCount = rawTuples.length;
 
@@ -235,7 +235,7 @@ export const CARD_POOL = rawTuples.map((t, idx) => {
     examFocus: examFocus || 'CET-4 真题词汇',
     collocation: collocation || `CET-4 · ${pos} ${word}`,
     phonetic: phonetic || `CET-4 #${idx + 1}`,
-    example: example || `真题考频：近5年约 ${freq5y} 次 · 释义：${pos} ${meaning}`,
+    example: example || `真题考频：近5年约 ${freq5y} �?· 释义�?{pos} ${meaning}`,
     tag: `${freq5y}次`,
     trait: `${pos} ${meaning}`,
     serial: `${String(idx + 1).padStart(4, '0')}/${totalCount}`,
@@ -250,7 +250,7 @@ export const CARD_BY_ID = new Map(CARD_POOL.map((c) => [c.id, c]));
 
 
 /* ==========================================================================
-   教师自定义单元卡包（Unit Booster Packs）数据与持久化管理
+   教师自定义单元卡包（Unit Booster Packs）数据与持久化管�?
    ========================================================================== */
 
 const UNITS_STORAGE_KEY = 'cet4-custom-units-v1';
@@ -268,18 +268,18 @@ const DEFAULT_DEMO_UNITS = [
   {
     id: 'unit-demo-1',
     tag: 'UNIT 1',
-    name: 'Unit 1 示范课',
-    subtitle: '课堂精讲 · 科技与生活',
+    name: 'Unit 1 示范�?,
+    subtitle: '课堂精讲 · 科技与生�?,
     themeId: 'emerald',
     words: [
       { word: 'sustainable', pos: 'adj.', meaning: '可持续的；环保的', phonetic: '/səˈsteɪnəbl/', collocation: 'sustainable development', example: 'Sustainable cities balance economic growth with ecology.', rarity: 'secret', freq5y: 38 },
-      { word: 'approach', pos: 'n./v.', meaning: '方法；途径；接近', phonetic: '/əˈprəʊtʃ/', collocation: 'an approach to sth.', example: 'Universities are adopting a practical approach to teaching.', rarity: 'ultra', freq5y: 36 },
-      { word: 'significant', pos: 'adj.', meaning: '重要的；显著的', phonetic: '/sɪɡˈnɪfɪkənt/', collocation: 'a significant increase', example: 'The survey revealed a significant shift in reading habits.', rarity: 'holo', freq5y: 26 },
+      { word: 'approach', pos: 'n./v.', meaning: '方法；途径；接�?, phonetic: '/əˈprəʊtʃ/', collocation: 'an approach to sth.', example: 'Universities are adopting a practical approach to teaching.', rarity: 'ultra', freq5y: 36 },
+      { word: 'significant', pos: 'adj.', meaning: '重要的；显著�?, phonetic: '/sɪɡˈnɪfɪkənt/', collocation: 'a significant increase', example: 'The survey revealed a significant shift in reading habits.', rarity: 'holo', freq5y: 26 },
       { word: 'contribute', pos: 'v.', meaning: '贡献；促成；导致', phonetic: '/kənˈtrɪbjuːt/', collocation: 'contribute to growth', example: 'Regular exercise contributes to better sleep quality.', rarity: 'rare', freq5y: 15 },
-      { word: 'adapt', pos: 'v.', meaning: '适应；改编', phonetic: '/əˈdæpt/', collocation: 'adapt to changes', example: 'Students must adapt to the new learning environment quickly.', rarity: 'common', freq5y: 9 },
+      { word: 'adapt', pos: 'v.', meaning: '适应；改�?, phonetic: '/əˈdæpt/', collocation: 'adapt to changes', example: 'Students must adapt to the new learning environment quickly.', rarity: 'common', freq5y: 9 },
       { word: 'consumer', pos: 'n.', meaning: '消费者；用户', phonetic: '/kənˈsjuːmə(r)/', collocation: 'consumer behavior', example: 'Modern consumers value both quality and sustainability.', rarity: 'secret', freq5y: 46 },
-      { word: 'impact', pos: 'n./v.', meaning: '影响；冲击', phonetic: '/ˈɪmpækt/', collocation: 'have an impact on', example: 'Short videos have a huge impact on how youth learn.', rarity: 'holo', freq5y: 23 },
-      { word: 'opportunity', pos: 'n.', meaning: '机会；时机', phonetic: '/ˌɒpəˈtjuːnəti/', collocation: 'equal opportunities', example: 'Studying abroad provides a valuable opportunity to grow.', rarity: 'rare', freq5y: 14 },
+      { word: 'impact', pos: 'n./v.', meaning: '影响；冲�?, phonetic: '/ˈɪmpækt/', collocation: 'have an impact on', example: 'Short videos have a huge impact on how youth learn.', rarity: 'holo', freq5y: 23 },
+      { word: 'opportunity', pos: 'n.', meaning: '机会；时�?, phonetic: '/ˌɒpəˈtjuːnəti/', collocation: 'equal opportunities', example: 'Studying abroad provides a valuable opportunity to grow.', rarity: 'rare', freq5y: 14 },
     ],
   },
 ];
@@ -305,7 +305,7 @@ export function saveCustomUnits() {
   } catch {}
 }
 
-export function normalizeUnitWord(w, unitName = '自定义单元', idx = 0) {
+export function normalizeUnitWord(w, unitName = '自定义单�?, idx = 0) {
   const word = String(w.word || '').trim();
   const id = word.toLowerCase();
   const rarity = TIER_STYLES[w.rarity] ? w.rarity : 'holo';
@@ -313,7 +313,7 @@ export function normalizeUnitWord(w, unitName = '自定义单元', idx = 0) {
   const palette = tierStyle.palettes[idx % tierStyle.palettes.length];
   const freq5y = Number(w.freq5y) || 15;
   const pos = String(w.pos || 'n.').trim();
-  const meaning = String(w.meaning || '课堂自定义词汇').trim();
+  const meaning = String(w.meaning || '课堂自定义词�?).trim();
   return {
     id,
     word,
@@ -325,7 +325,7 @@ export function normalizeUnitWord(w, unitName = '自定义单元', idx = 0) {
     examFocus: unitName,
     collocation: String(w.collocation || `${word} · 单元重点`).trim(),
     phonetic: String(w.phonetic || '').trim() || unitName,
-    example: String(w.example || `${unitName} 课堂词汇：${word} (${meaning})`).trim(),
+    example: String(w.example || `${unitName} 课堂词汇�?{word} (${meaning})`).trim(),
     tag: `${freq5y}次`,
     trait: `${pos} ${meaning}`,
     serial: `UNIT-${String(idx + 1).padStart(2, '0')}`,
@@ -355,7 +355,7 @@ export function upsertCustomUnit(unitData) {
   const clean = {
     id: unitData.id || `unit-${Date.now().toString(36)}`,
     tag: String(unitData.tag || 'UNIT').trim().slice(0, 12),
-    name: String(unitData.name || '未命名单元').trim().slice(0, 24),
+    name: String(unitData.name || '未命名单�?).trim().slice(0, 24),
     subtitle: String(unitData.subtitle || '课堂自定义单元包').trim().slice(0, 32),
     themeId: UNIT_THEME_PRESETS.some((p) => p.id === unitData.themeId) ? unitData.themeId : 'emerald',
     words: Array.isArray(unitData.words) ? unitData.words : [],
@@ -374,7 +374,7 @@ export function deleteCustomUnit(unitId) {
 
 export function matchUnitWords(rawText) {
   const tokens = String(rawText || '')
-    .split(/[\n,，;；\t]+/)
+    .split(/[\n,�?；\t]+/)
     .map((s) => s.trim())
     .filter(Boolean);
 
@@ -406,7 +406,7 @@ export function matchUnitWords(rawText) {
       results.push({
         word,
         pos: 'n.',
-        meaning: extraMeaning || '（请补充中文释义）',
+        meaning: extraMeaning || '（请补充中文释义�?,
         phonetic: '',
         collocation: `${word} · 单元重点`,
         example: '',
