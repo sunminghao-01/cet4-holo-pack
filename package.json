@@ -1,0 +1,13 @@
+{
+  "name": "cet4-holo-pack",
+  "version": "1.0.0",
+  "description": "CET-4 5-Year Exam Frequency Tactile Holographic Booster Pack & 3D Vocabulary Collector.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
