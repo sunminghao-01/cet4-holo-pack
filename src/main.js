@@ -12,7 +12,7 @@ import {
   matchUnitWords,
   normalizeUnitWord,
   getAllPackTiers,
-} from './cards-config.js?v=20261127c';
+} from './cards-config.js?v=20261127d';
 import { createSoundController } from './sound.js';
 
 function speakWord(word) {
@@ -1227,9 +1227,6 @@ function buildCardMarkup(cardDef, { foilVariant = null, showNew = false } = {}) 
   const back = buildCardBackMarkup(cardDef);
   const stampHtml = foilVariant ? `<span class="foil-stamp">${foilVariant.label}</span>` : '';
   const newHtml = showNew ? `<span class="new-badge">NEW</span>` : `<span class="new-badge" hidden>NEW</span>`;
-  const frontColloc = stripChineseForFront(cardDef.collocation) || `${cardDef.pos} ${cardDef.word}`;
-  const hasChineseInExample = /[\u4e00-\u9fff]/.test(cardDef.example || '');
-  const frontExample = hasChineseInExample ? '点击卡片翻面查看中文释义 ↻' : cardDef.example;
 
   return (
     edges +
@@ -1251,16 +1248,16 @@ function buildCardMarkup(cardDef, { foilVariant = null, showNew = false } = {}) 
     `<button class="speak-btn" type="button" data-speak="${cardDef.word}" aria-label="朗读 ${cardDef.word}" title="点击发音">🔊</button>` +
     `</div>` +
     `</div>` +
-    `<div class="vocab-collocation">${frontColloc}</div>` +
+    `<div class="vocab-collocation">${cardDef.collocation}</div>` +
     `</div>` +
     `<i class="foil-holo"></i>` +
     `<i class="foil-glare"></i>` +
     `<div class="card-plaque vocab-plaque">` +
     `<div class="card-head-row">` +
-    `<b class="card-title vocab-flip-prompt">点击翻面看释义 ↻</b>` +
+    `<b class="card-title vocab-meaning">${cardDef.meaning}</b>` +
     `<span class="card-tag">${cardDef.tag}</span>` +
     `</div>` +
-    `<p class="card-trait vocab-example">${frontExample}</p>` +
+    `<p class="card-trait vocab-example">${cardDef.example}</p>` +
     `<div class="card-foot-row">` +
     `<span class="card-serial">NO. ${cardDef.serial}</span>` +
     `<span class="card-rarity"><i class="rarity-gems">${cardDef.rarityMark}</i> ${cardDef.rarityLabel}</span>` +
@@ -1351,7 +1348,7 @@ function updateDockButtons() {
     againBtn.textContent = '收纳入册 · 下一包';
     againBtn.classList.remove('secondary', 'spell-locked');
     againBtn.classList.add('primary');
-    gestureHint.textContent = '点卡片可正反翻面查看中文释义 · 点 🔊 跟读发音 · 点「收纳入册 · 下一包」收回';
+    gestureHint.textContent = '全部已自动存入词本 · 点卡片 3D 放大跟读，或点「收纳入册 · 下一包」收回';
     gestureHint.classList.remove('hidden');
   }
 }
@@ -1493,15 +1490,8 @@ function spawnPackCards() {
         return;
       }
       if (clockSec - cardObj.flippedAt < 0.24) return;
-      cardObj.showingAnswer = !cardObj.showingAnswer;
-      cardObj.flippedAt = clockSec;
-      sound.call('cardFlip', 'common', cardObj.slot);
-      cardObj.flip.configure(0.42, 0.22);
-      cardObj.flip.to = cardObj.showingAnswer ? 180 : 0;
-      if (prefersReducedMotion) {
-        cardObj.flip.x = cardObj.showingAnswer ? 180 : 0;
-      }
-      cardObj.el.classList.toggle('showing-answer', cardObj.showingAnswer);
+      sound.call('click');
+      zoomedCard = zoomedCard === cardObj ? null : cardObj;
     });
 
     return cardObj;

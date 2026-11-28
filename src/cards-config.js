@@ -214,7 +214,7 @@ const TIER_STYLES = {
   },
 };
 
-const corpusResp = await fetch(new URL('./cet4-corpus.json?v=20261127c', import.meta.url));
+const corpusResp = await fetch(new URL('./cet4-corpus.json?v=20261127d', import.meta.url));
 const rawTuples = await corpusResp.json();
 const totalCount = rawTuples.length;
 
