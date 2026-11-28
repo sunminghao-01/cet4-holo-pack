@@ -1,7 +1,7 @@
 {
-  "name": "cet4-classroom-holo-pack",
-  "version": "2.0.0",
-  "description": "大学英语四级课堂词频互动记忆系统：4,544全词库、5年考频分层包、教师自定义单元备课包与重复词拼写巩固闭环（独立原创实现）。",
+  "name": "cet4-holo-pack",
+  "version": "1.0.0",
+  "description": "CET-4 5-Year Exam Frequency Tactile Holographic Booster Pack & 3D Vocabulary Collector.",
   "type": "module",
   "scripts": {
     "start": "node server.mjs"
