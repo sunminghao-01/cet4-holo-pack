@@ -4164,3 +4164,182 @@ html[data-studio-light="day"] .studio-in option {
     gap: 4px;
   }
 }
+
+
+/* ==========================================================================
+   双面单词闪卡：正面纯英文+音标 / 背面中文释义解析（点击换面）
+   ========================================================================== */
+
+.card-back-mystery {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-back-answer {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 12px 11px 10px;
+  background: linear-gradient(165deg, #121a24 0%, #0b1018 60%, #141826 100%);
+  color: #f4f7fb;
+  text-align: center;
+  border-radius: inherit;
+  pointer-events: auto;
+}
+
+.card.answer-ready .card-back-mystery {
+  display: none;
+}
+
+.card.answer-ready .card-back-answer {
+  display: flex;
+}
+
+.back-ans-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.back-ans-kicker {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #66e3ff;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(102, 227, 255, 0.14);
+}
+
+.back-ans-freq {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  color: #ffe999;
+}
+
+.back-ans-word-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding-top: 4px;
+}
+
+.back-ans-word {
+  font-size: 17px;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+  line-height: 1.1;
+  word-break: break-word;
+}
+
+.back-ans-ipa-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.back-ans-ipa {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.back-ans-meaning-box {
+  margin: auto 0;
+  padding: 10px 8px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.back-ans-pos {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 800;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(50, 173, 98, 0.28);
+  color: #86efac;
+}
+
+.back-ans-meaning {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.35;
+  color: #ffffff;
+}
+
+.back-ans-extra {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  text-align: left;
+}
+
+.back-ans-colloc {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  color: #93c5fd;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.back-ans-example {
+  margin: 0;
+  font-size: 8.5px;
+  line-height: 1.3;
+  color: rgba(226, 234, 244, 0.78);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.back-ans-flip-hint {
+  font-size: 9px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.56);
+  letter-spacing: 0.04em;
+}
+
+.vocab-plaque .vocab-flip-prompt {
+  font-size: 11px;
+  font-weight: 700;
+  opacity: 0.82;
+}
+
+@media (max-width: 640px) {
+  .card-back-answer {
+    padding: 8px 7px 7px;
+  }
+  .back-ans-word {
+    font-size: 13.5px;
+  }
+  .back-ans-meaning {
+    font-size: 11.5px;
+  }
+  .back-ans-meaning-box {
+    padding: 6px 5px;
+  }
+  .back-ans-example {
+    -webkit-line-clamp: 1;
+  }
+}

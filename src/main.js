@@ -1171,9 +1171,34 @@ const smoothStep = (a, b, x) => {
   return k * k * (3 - 2 * k);
 };
 
-function buildCardBackMarkup() {
+function stripChineseForFront(text) {
+  const cleaned = String(text || '').replace(/[\u4e00-\u9fff（）【】，。；：、…！？]+/g, ' ').replace(/\s+/g, ' ').trim();
+  return cleaned;
+}
+
+function buildCardBackMarkup(cardDef) {
+  const answerHtml = cardDef
+    ? `<div class="card-back-answer">` +
+      `<div class="back-ans-top"><span class="back-ans-kicker">中文释义 · ANSWER</span><span class="back-ans-freq">${cardDef.freq5y}次</span></div>` +
+      `<div class="back-ans-word-box">` +
+      `<strong class="back-ans-word">${cardDef.word}</strong>` +
+      `<div class="back-ans-ipa-row"><span class="back-ans-ipa">${cardDef.phonetic}</span><button class="speak-btn" type="button" data-speak="${cardDef.word}" aria-label="朗读 ${cardDef.word}">🔊</button></div>` +
+      `</div>` +
+      `<div class="back-ans-meaning-box">` +
+      `<span class="back-ans-pos">${cardDef.pos}</span>` +
+      `<p class="back-ans-meaning">${cardDef.meaning}</p>` +
+      `</div>` +
+      `<div class="back-ans-extra">` +
+      `<p class="back-ans-colloc">${cardDef.collocation || ''}</p>` +
+      `<p class="back-ans-example">${cardDef.example || ''}</p>` +
+      `</div>` +
+      `<span class="back-ans-flip-hint">点击翻回英文面 ↻</span>` +
+      `</div>`
+    : '';
+
   return (
-    `<div class="card-back" aria-hidden="true">` +
+    `<div class="card-back">` +
+    `<div class="card-back-mystery" aria-hidden="true">` +
     `<svg class="card-back-guilloche" viewBox="0 0 200 280" aria-hidden="true">` +
     `<rect x="14" y="14" width="172" height="252" rx="10" fill="none" stroke="currentColor" stroke-opacity="0.26" stroke-width="0.9"/>` +
     `<rect x="20" y="20" width="160" height="240" rx="7" fill="none" stroke="currentColor" stroke-opacity="0.14" stroke-width="0.65" stroke-dasharray="2.5 3"/>` +
@@ -1188,15 +1213,20 @@ function buildCardBackMarkup() {
     `<div class="card-back-crest"><span class="card-back-gem">◆</span></div>` +
     `<span class="card-back-top">CET-4 · 2021–2025</span>` +
     `<span class="card-back-sub">5Y FREQUENCY ARCHIVE</span>` +
+    `</div>` +
+    answerHtml +
     `</div>`
   );
 }
 
 function buildCardMarkup(cardDef, { foilVariant = null, showNew = false } = {}) {
   const edges = '<i class="card-edge"></i><i class="card-edge"></i><i class="card-edge"></i>';
-  const back = buildCardBackMarkup();
+  const back = buildCardBackMarkup(cardDef);
   const stampHtml = foilVariant ? `<span class="foil-stamp">${foilVariant.label}</span>` : '';
   const newHtml = showNew ? `<span class="new-badge">NEW</span>` : `<span class="new-badge" hidden>NEW</span>`;
+  const frontColloc = stripChineseForFront(cardDef.collocation) || `${cardDef.pos} ${cardDef.word}`;
+  const hasChineseInExample = /[\u4e00-\u9fff]/.test(cardDef.example || '');
+  const frontExample = hasChineseInExample ? '点击卡片翻面查看中文释义 ↻' : cardDef.example;
 
   return (
     edges +
@@ -1218,16 +1248,16 @@ function buildCardMarkup(cardDef, { foilVariant = null, showNew = false } = {}) 
     `<button class="speak-btn" type="button" data-speak="${cardDef.word}" aria-label="朗读 ${cardDef.word}" title="点击发音">🔊</button>` +
     `</div>` +
     `</div>` +
-    `<div class="vocab-collocation">${cardDef.collocation}</div>` +
+    `<div class="vocab-collocation">${frontColloc}</div>` +
     `</div>` +
     `<i class="foil-holo"></i>` +
     `<i class="foil-glare"></i>` +
     `<div class="card-plaque vocab-plaque">` +
     `<div class="card-head-row">` +
-    `<b class="card-title vocab-meaning">${cardDef.meaning}</b>` +
+    `<b class="card-title vocab-flip-prompt">点击翻面看释义 ↻</b>` +
     `<span class="card-tag">${cardDef.tag}</span>` +
     `</div>` +
-    `<p class="card-trait vocab-example">${cardDef.example}</p>` +
+    `<p class="card-trait vocab-example">${frontExample}</p>` +
     `<div class="card-foot-row">` +
     `<span class="card-serial">NO. ${cardDef.serial}</span>` +
     `<span class="card-rarity"><i class="rarity-gems">${cardDef.rarityMark}</i> ${cardDef.rarityLabel}</span>` +
@@ -1318,7 +1348,7 @@ function updateDockButtons() {
     againBtn.textContent = '收纳入册 · 下一包';
     againBtn.classList.remove('secondary', 'spell-locked');
     againBtn.classList.add('primary');
-    gestureHint.textContent = '全部已自动存入词本 · 点卡片放大跟读，或点「收纳入册 · 下一包」收回';
+    gestureHint.textContent = '点卡片可正反翻面查看中文释义 · 点 🔊 跟读发音 · 点「收纳入册 · 下一包」收回';
     gestureHint.classList.remove('hidden');
   }
 }
@@ -1362,7 +1392,7 @@ function flipCard(cardObj, { silentBanner = false } = {}) {
     cardObj.pose.y.v -= rank >= 4 ? 250 : 135;
   } else {
     cardObj.flip.x = 0;
-    cardObj.el.classList.add('front-visible');
+    cardObj.el.classList.add('front-visible', 'answer-ready');
   }
 
   sound.call('cardFlip', def.rarity, cardObj.slot);
@@ -1460,8 +1490,15 @@ function spawnPackCards() {
         return;
       }
       if (clockSec - cardObj.flippedAt < 0.24) return;
-      sound.call('click');
-      zoomedCard = zoomedCard === cardObj ? null : cardObj;
+      cardObj.showingAnswer = !cardObj.showingAnswer;
+      cardObj.flippedAt = clockSec;
+      sound.call('cardFlip', 'common', cardObj.slot);
+      cardObj.flip.configure(0.42, 0.22);
+      cardObj.flip.to = cardObj.showingAnswer ? 180 : 0;
+      if (prefersReducedMotion) {
+        cardObj.flip.x = cardObj.showingAnswer ? 180 : 0;
+      }
+      cardObj.el.classList.toggle('showing-answer', cardObj.showingAnswer);
     });
 
     return cardObj;
@@ -2893,10 +2930,12 @@ function tick(nowMs) {
       p.y.v = (-rand(1260, 1450) * packHeight) / 420;
     }
 
-    // 翻面跨过 90 度瞬间弹出 3D 角色立绘
+    // 翻面跨过 90 度瞬间切换正反面显示与答案背面就绪状态
     if (!c.frontShown && c.flip.x < 90) {
       c.frontShown = true;
-      c.el.classList.add('front-visible');
+      c.el.classList.add('front-visible', 'answer-ready');
+    } else if (c.frontShown) {
+      c.el.classList.toggle('front-visible', c.flip.x < 90);
     }
 
     if (c.phase === 'fanned') {
