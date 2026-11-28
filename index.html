@@ -3,21 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="大学英语四级（CET-4）近5年真题词频分层全息拆卡互动台：按考察频次划分 4 级词包、物理撕包�?D 全息词卡与真人发音�?>
+  <meta name="description" content="大学英语四级（CET-4）近5年真题词频分层全息拆卡互动台：按考察频次划分 4 级词包、物理撕包、3D 全息词卡与真人发音。">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230d1511'/><path d='M16 4 19.2 12.8 28 16 19.2 19.2 16 28 12.8 19.2 4 16 12.8 12.8Z' fill='%2332ad62'/></svg>">
   <title>CET-4 LEXICON · 四级5年真题词频全息拆卡台</title>
-  <link rel="stylesheet" href="src/styles.css?v=20261127e">
+  <link rel="stylesheet" href="src/styles.css?v=20261127f">
 </head>
 <body>
-  <h1 class="sr-only">大学英语四级 CET-4 �?年真题词频全息拆卡互动台</h1>
+  <h1 class="sr-only">大学英语四级 CET-4 近5年真题词频全息拆卡互动台</h1>
 
-  <!-- 顶部品牌字标 + 右上角灯�?音效工具�?-->
+  <!-- 顶部品牌字标 + 右上角灯光/音效工具簇 -->
   <header class="top-bar">
     <div class="brand-stage-crest cet-brand-crest" aria-label="CET-4 Lexicon 词频典藏">
       <span class="cet-brand-badge">CET-4</span>
       <span class="cet-brand-text">
         <strong>LEXICON</strong>
-        <small>2021�?025 词频典藏</small>
+        <small>2021–2025 词频典藏</small>
       </span>
     </div>
 
@@ -26,7 +26,7 @@
 
     <div class="utility-cluster">
       <button class="util-btn studio-btn" id="unitStudioBtn" type="button" title="教师备课：为每个单元单独制作卡包">
-        <span>�?单元备课</span>
+        <span>＋ 单元备课</span>
       </button>
 
       <button class="util-btn mode-btn" id="themeModeBtn" type="button" aria-label="切换舞台灯光模式">
@@ -78,22 +78,22 @@
     <i class="ground-shadow" id="groundShadow" aria-hidden="true"></i>
 
     <div class="scene" id="scene">
-      <!-- 袋口内侧彩虹光流�?-->
+      <!-- 袋口内侧彩虹光流层 -->
       <div class="jet-anchor" id="jetAnchor" aria-hidden="true">
         <svg class="light-jet" id="lightJet" viewBox="0 0 100 76"></svg>
       </div>
 
-      <!-- 立体镀铝复合膜补充�?-->
+      <!-- 立体镀铝复合膜补充包 -->
       <div class="pack" id="pack">
         <div class="pouch-face front" aria-hidden="true">
-          <span class="tear-label" id="tearLabel">◀ TEAR SEAL �?/span>
+          <span class="tear-label" id="tearLabel">◀ TEAR SEAL ⟶</span>
           <i class="tear-guide"></i>
           <span class="lip-shadow"><i class="foil-lip" id="bodyLip"></i></span>
 
           <div class="pouch-foil-frame">
             <div class="pouch-header">
               <b class="brand-mark" id="brandLogo">CET-4</b>
-              <span class="edition-tag" id="editionTag">基础夯实�?· LV1-BASE</span>
+              <span class="edition-tag" id="editionTag">基础夯实包 · LV1-BASE</span>
             </div>
             <i class="pouch-halo-ring"></i>
           </div>
@@ -114,7 +114,7 @@
           <div class="back-print-box">
             <b class="brand-mark back-mark" id="backLogo">CET-4</b>
             <p class="back-blurb" id="backBlurb">40 Core CET-4 Words<br>Graded by 5-Year Exam Frequency</p>
-            <span class="back-spec" id="backSpec">AUTHENTIC FOIL STUDY PACK · 2021�?025</span>
+            <span class="back-spec" id="backSpec">AUTHENTIC FOIL STUDY PACK · 2021–2025</span>
           </div>
           <i class="back-barcode"></i>
         </div>
@@ -122,23 +122,23 @@
         <!-- 12 段可弯曲撕条容器 -->
         <div class="tear-flap" id="tearFlap" aria-hidden="true"></div>
 
-        <!-- 扩大热区的交互抓取按�?-->
+        <!-- 扩大热区的交互抓取按钮 -->
         <button
           class="grab-zone"
           id="grabZone"
           type="button"
-          aria-label="CET-4 词频补充包（�?5 张四级词汇全息卡）。按住顶部封口横向拖动撕开包装，或直接点击拆包�?
+          aria-label="CET-4 词频补充包（含 5 张四级词汇全息卡）。按住顶部封口横向拖动撕开包装，或直接点击拆包。"
         ></button>
       </div>
     </div>
 
-    <!-- 纸屑、撕口火花与翻牌冲击波画�?-->
+    <!-- 纸屑、撕口火花与翻牌冲击波画布 -->
     <canvas class="confetti-canvas" id="confettiCanvas" aria-hidden="true"></canvas>
   </main>
 
-  <!-- 底部手势轻提示与一体化精密控制�?-->
+  <!-- 底部手势轻提示与一体化精密控制台 -->
   <div class="bottom-chrome">
-    <p class="gesture-hint" id="gestureHint">按住封口横向拖动撕开 · 可先切换上方卡包等级或摇包验�?/p>
+    <p class="gesture-hint" id="gestureHint">按住封口横向拖动撕开 · 可先切换上方卡包等级或摇包验货</p>
 
     <footer class="console-dock" id="controlConsole" aria-label="抽卡与词典控制台">
       <button class="console-item binder-trigger" id="binderBtn" type="button" aria-haspopup="dialog" aria-controls="binderModal">
@@ -172,7 +172,7 @@
       <div class="console-actions" id="actionDock">
         <button class="dock-btn secondary" id="shakeBtn" type="button">摇包验货</button>
         <button class="dock-btn primary" id="flipAllBtn" type="button" hidden>一键翻开</button>
-        <button class="dock-btn primary" id="againBtn" type="button" hidden>再来一�?/button>
+        <button class="dock-btn primary" id="againBtn" type="button" hidden>再来一包</button>
       </div>
 
       <i class="console-sep" aria-hidden="true"></i>
@@ -187,18 +187,18 @@
     </footer>
   </div>
 
-  <!-- 4,544 �?CET-4 全词库记忆词本弹�?-->
+  <!-- 4,544 词 CET-4 全词库记忆词本弹窗 -->
   <div class="binder-modal" id="binderModal" role="dialog" aria-modal="true" aria-labelledby="binderTitle" hidden>
     <div class="binder-backdrop" id="binderBackdrop"></div>
     <section class="binder-sheet">
       <header class="binder-head">
         <div>
-          <p class="binder-sub" id="binderStatsText">已收�?0 / 4544 · 已掌�?0 �?· 已拆 0 �?/p>
-          <h2 class="binder-title" id="binderTitle">CET-4 全词�?· 词频记忆词本</h2>
+          <p class="binder-sub" id="binderStatsText">已收录 0 / 4544 · 已掌握 0 词 · 已拆 0 包</p>
+          <h2 class="binder-title" id="binderTitle">CET-4 全词库 · 词频记忆词本</h2>
         </div>
         <div class="binder-actions">
-          <button class="binder-tool-btn" id="exportBinderBtn" type="button" title="导出本地词本备份�?JSON">导出词本</button>
-          <button class="binder-tool-btn" id="importBinderBtn" type="button" title="�?JSON 备份恢复词本">导入词本</button>
+          <button class="binder-tool-btn" id="exportBinderBtn" type="button" title="导出本地词本备份为 JSON">导出词本</button>
+          <button class="binder-tool-btn" id="importBinderBtn" type="button" title="从 JSON 备份恢复词本">导入词本</button>
           <input type="file" id="importBinderInput" accept="application/json,.json" hidden>
           <button class="binder-reset" id="resetBinderBtn" type="button">重置存档</button>
           <button class="binder-close" id="closeBinderBtn" type="button" aria-label="关闭记忆词本">关闭</button>
@@ -210,18 +210,18 @@
           class="binder-search"
           id="binderSearch"
           type="search"
-          placeholder="搜索英文单词或中文释义（�?consumer / 消费者）..."
+          placeholder="搜索英文单词或中文释义（如 consumer / 消费者）..."
           autocomplete="off"
         >
         <div class="binder-filter-row">
-          <div class="binder-chip-group" id="binderScopeTabs" role="tablist" aria-label="按收录与掌握状态筛�?>
-            <button class="binder-chip active" type="button" data-scope="owned">已收�?/button>
-            <button class="binder-chip" type="button" data-scope="learning">待复�?/button>
-            <button class="binder-chip" type="button" data-scope="mastered">已掌�?�?/button>
-            <button class="binder-chip" type="button" data-scope="all">全词�?(4544)</button>
+          <div class="binder-chip-group" id="binderScopeTabs" role="tablist" aria-label="按收录与掌握状态筛选">
+            <button class="binder-chip active" type="button" data-scope="owned">已收录</button>
+            <button class="binder-chip" type="button" data-scope="learning">待复习</button>
+            <button class="binder-chip" type="button" data-scope="mastered">已掌握 ✓</button>
+            <button class="binder-chip" type="button" data-scope="all">全词库 (4544)</button>
           </div>
-          <div class="binder-chip-group" id="binderTierTabs" role="tablist" aria-label="按近5年词频等级筛�?>
-            <button class="binder-chip active" type="button" data-tier="all">全等�?/button>
+          <div class="binder-chip-group" id="binderTierTabs" role="tablist" aria-label="按近5年词频等级筛选">
+            <button class="binder-chip active" type="button" data-tier="all">全等级</button>
             <button class="binder-chip" type="button" data-tier="secret">词王</button>
             <button class="binder-chip" type="button" data-tier="ultra">金卡</button>
             <button class="binder-chip" type="button" data-tier="holo">全息</button>
@@ -236,14 +236,14 @@
         <button class="binder-more-btn" id="binderMoreBtn" type="button">加载更多词卡</button>
       </div>
 
-      <!-- 词本内单词详情复习弹�?-->
+      <!-- 词本内单词详情复习弹窗 -->
       <div class="word-detail-overlay" id="wordDetailOverlay" hidden>
         <div class="word-detail-backdrop" id="wordDetailBackdrop"></div>
         <article class="word-detail-card" id="wordDetailCard" role="dialog" aria-modal="true" aria-labelledby="detailWord">
           <div class="detail-top-bar">
-            <span class="detail-freq-badge" id="detailFreq">�?�?46 �?/span>
-            <span class="detail-rarity-badge" id="detailRarity">✦✦�?殿堂词王 · SECRET</span>
-            <button class="detail-close-btn" id="detailCloseBtn" type="button" aria-label="返回词本列表">�?/button>
+            <span class="detail-freq-badge" id="detailFreq">近5年 46 次</span>
+            <span class="detail-rarity-badge" id="detailRarity">✦✦✦ 殿堂词王 · SECRET</span>
+            <button class="detail-close-btn" id="detailCloseBtn" type="button" aria-label="返回词本列表">✕</button>
           </div>
 
           <div class="detail-hero">
@@ -272,12 +272,12 @@
 
           <div class="detail-footer">
             <div class="detail-nav-group">
-              <button class="detail-nav-btn" id="detailPrevBtn" type="button">�?上一�?/button>
-              <button class="detail-nav-btn" id="detailNextBtn" type="button">下一�?�?/button>
+              <button class="detail-nav-btn" id="detailPrevBtn" type="button">← 上一词</button>
+              <button class="detail-nav-btn" id="detailNextBtn" type="button">下一词 →</button>
             </div>
             <div class="detail-action-group">
-              <button class="detail-action-btn" id="detail3dBtn" type="button">�?3D 检�?/button>
-              <button class="detail-action-btn primary" id="detailMasterBtn" type="button">记住�?/button>
+              <button class="detail-action-btn" id="detail3dBtn" type="button">✨ 3D 检视</button>
+              <button class="detail-action-btn primary" id="detailMasterBtn" type="button">记住了</button>
             </div>
           </div>
         </article>
@@ -287,26 +287,26 @@
 
   <p class="sr-only" id="liveStatus" aria-live="polite"></p>
 
-  <!-- 重复卡拼写校验关卡弹�?-->
+  <!-- 重复卡拼写校验关卡弹窗 -->
   <div class="spell-modal" id="spellGateModal" role="dialog" aria-modal="true" aria-labelledby="spellTitle" hidden>
     <div class="spell-backdrop" id="spellBackdrop"></div>
     <section class="spell-sheet">
       <header class="spell-head">
         <div>
-          <span class="spell-kicker" id="spellProgress">重复卡拼写挑�?· 1 / 1</span>
-          <h2 class="spell-title" id="spellTitle">拼写通过后解锁下一�?/h2>
+          <span class="spell-kicker" id="spellProgress">重复卡拼写挑战 · 1 / 1</span>
+          <h2 class="spell-title" id="spellTitle">拼写通过后解锁下一包</h2>
         </div>
-        <button class="spell-close" id="spellCloseBtn" type="button" aria-label="关闭拼写弹窗">�?/button>
+        <button class="spell-close" id="spellCloseBtn" type="button" aria-label="关闭拼写弹窗">✕</button>
       </header>
 
       <div class="spell-prompt-card">
         <div class="spell-meta-row">
           <span class="spell-pos" id="spellPos">n.</span>
-          <span class="spell-freq" id="spellFreq">�?�?46 �?/span>
-          <button class="spell-speak-btn" id="spellSpeakBtn" type="button">🔊 听发�?/button>
+          <span class="spell-freq" id="spellFreq">近5年 46 次</span>
+          <button class="spell-speak-btn" id="spellSpeakBtn" type="button">🔊 听发音</button>
         </div>
         <p class="spell-meaning" id="spellMeaning">消费者；用户</p>
-        <p class="spell-clue" id="spellClue">提示�? 个字�?· c _ _ _ _ _ _ r</p>
+        <p class="spell-clue" id="spellClue">提示：8 个字母 · c _ _ _ _ _ _ r</p>
         <p class="spell-colloc" id="spellColloc"></p>
       </div>
 
@@ -324,7 +324,7 @@
         >
         <p class="spell-feedback" id="spellFeedback" aria-live="polite"></p>
         <div class="spell-actions">
-          <button class="spell-btn secondary" id="spellReviewBtn" type="button">📖 回词本复�?/button>
+          <button class="spell-btn secondary" id="spellReviewBtn" type="button">📖 回词本复习</button>
           <button class="spell-btn primary" id="spellSubmitBtn" type="submit">确认拼写</button>
         </div>
       </form>
@@ -337,11 +337,11 @@
     <section class="unit-studio-sheet">
       <header class="binder-head">
         <div>
-          <p class="binder-sub">为每个教学单元单独定制专属拆卡包 · 支持导出 JSON 分享给班�?/p>
+          <p class="binder-sub">为每个教学单元单独定制专属拆卡包 · 支持导出 JSON 分享给班级</p>
           <h2 class="binder-title" id="studioTitle">教师单元备课中心</h2>
         </div>
         <div class="binder-actions">
-          <button class="binder-tool-btn primary" id="newUnitBtn" type="button">�?新建单元</button>
+          <button class="binder-tool-btn primary" id="newUnitBtn" type="button">＋ 新建单元</button>
           <button class="binder-tool-btn" id="exportUnitsBtn" type="button">导出单元</button>
           <button class="binder-tool-btn" id="importUnitsBtn" type="button">导入单元</button>
           <input type="file" id="importUnitsInput" accept="application/json,.json" hidden>
@@ -366,7 +366,7 @@
               <input id="unitTagInput" type="text" placeholder="如：UNIT 1">
             </label>
             <label class="studio-field studio-field-wide">
-              <span>课程副标�?/span>
+              <span>课程副标题</span>
               <input id="unitSubInput" type="text" placeholder="如：高一必修一 / 大英精读第一单元">
             </label>
           </div>
@@ -379,30 +379,30 @@
           <div class="studio-bulk">
             <div class="studio-bulk-head">
               <strong>快速批量导入本单元单词</strong>
-              <span>粘贴英文单词（换行或逗号分隔），自动�?4,544 词库补全音标、释义与例句</span>
+              <span>粘贴英文单词（换行或逗号分隔），自动从 4,544 词库补全音标、释义与例句</span>
             </div>
-            <textarea id="unitBulkInput" rows="3" placeholder="例如�?#10;sustainable, approach, significant, contribute, adapt&#10;或：campus 校园"></textarea>
+            <textarea id="unitBulkInput" rows="3" placeholder="例如：&#10;sustainable, approach, significant, contribute, adapt&#10;或：campus 校园"></textarea>
             <div class="studio-bulk-btns">
-              <button class="binder-tool-btn primary" id="unitBulkAddBtn" type="button">�?智能匹配词库并加�?/button>
-              <button class="binder-tool-btn" id="unitAddManualBtn" type="button">�?手动添加词条</button>
+              <button class="binder-tool-btn primary" id="unitBulkAddBtn" type="button">⚡ 智能匹配词库并加入</button>
+              <button class="binder-tool-btn" id="unitAddManualBtn" type="button">＋ 手动添加词条</button>
             </div>
           </div>
 
           <div class="studio-draft-head">
-            <strong id="unitWordCount">当前单元�?0 �?/strong>
+            <strong id="unitWordCount">当前单元共 0 词</strong>
             <span>可直接修改词性、中文释义与卡片等级</span>
           </div>
           <div class="studio-draft-list" id="unitDraftWords"></div>
 
           <div class="studio-foot">
-            <button class="binder-reset" id="unitDeleteBtn" type="button" hidden>删除该单�?/button>
-            <button class="dock-btn primary" id="unitSaveUseBtn" type="button">💾 保存并使用该单元包上�?/button>
+            <button class="binder-reset" id="unitDeleteBtn" type="button" hidden>删除该单元</button>
+            <button class="dock-btn primary" id="unitSaveUseBtn" type="button">💾 保存并使用该单元包上课</button>
           </div>
         </div>
       </div>
     </section>
   </div>
 
-  <script type="module" src="src/main.js?v=20261127e"></script>
+  <script type="module" src="src/main.js?v=20261127f"></script>
 </body>
 </html>
