@@ -12,7 +12,9 @@ import {
   matchUnitWords,
   normalizeUnitWord,
   getAllPackTiers,
-} from './cards-config.js?v=20261127h';
+  encodeUnitShare,
+  decodeUnitShare,
+} from './cards-config.js?v=20261128a';
 import { createSoundController } from './sound.js';
 
 function speakWord(word) {
@@ -1322,6 +1324,7 @@ function computeFanSlot(cardObj) {
 }
 
 function getPendingDuplicateCards() {
+  if (getActiveTier()?.skipSpelling) return [];
   return cards.filter((c) => c.revealed && c.isDuplicate && !c.spellPassed);
 }
 
@@ -1372,13 +1375,18 @@ function flipCard(cardObj, { silentBanner = false } = {}) {
     cardObj.newBadgeEl.classList.remove('dup-badge', 'dup-passed');
     cardObj.newBadgeEl.hidden = false;
   } else if (!isNew) {
+    const skipSpell = Boolean(getActiveTier()?.skipSpelling);
     cardObj.isDuplicate = true;
-    cardObj.spellPassed = false;
+    cardObj.spellPassed = skipSpell;
     if (cardObj.newBadgeEl) {
-      cardObj.newBadgeEl.textContent = '重复 · 待拼写';
-      cardObj.newBadgeEl.classList.add('dup-badge');
-      cardObj.newBadgeEl.classList.remove('dup-passed');
-      cardObj.newBadgeEl.hidden = false;
+      if (skipSpell) {
+        cardObj.newBadgeEl.hidden = true;
+      } else {
+        cardObj.newBadgeEl.textContent = '重复 · 待拼写';
+        cardObj.newBadgeEl.classList.add('dup-badge');
+        cardObj.newBadgeEl.classList.remove('dup-passed');
+        cardObj.newBadgeEl.hidden = false;
+      }
     }
   }
 
@@ -3197,8 +3205,28 @@ requestAnimationFrame(tick);
   const unitWordCount = $('#unitWordCount');
   const unitDeleteBtn = $('#unitDeleteBtn');
   const unitSaveUseBtn = $('#unitSaveUseBtn');
+  const unitSkipSpellCheck = $('#unitSkipSpellCheck');
+  const unitShareLinkBtn = $('#unitShareLinkBtn');
 
   if (!studioBtn || !studioModal) return;
+
+  // 若打开了他人分享的单元链接（?unit=...），自动导入并切换至该单元
+  try {
+    const sharedParam = new URLSearchParams(window.location.search).get('unit');
+    if (sharedParam) {
+      const decoded = decodeUnitShare(sharedParam);
+      if (decoded && decoded.words.length) {
+        const imported = upsertCustomUnit(decoded);
+        const allTiers = getAllPackTiers();
+        selectedTierIndex = Math.max(0, allTiers.findIndex((t) => t.id === imported.id));
+        renderTierSelector();
+        enterFreshPack();
+        showPullBanner('SHARED UNIT LOADED', `已导入好友分享的【${imported.name}】（共 ${imported.words.length} 词）`, 3200);
+        const cleanUrl = window.location.origin + window.location.pathname;
+        window.history.replaceState({}, '', cleanUrl);
+      }
+    }
+  } catch {}
 
   let editingUnitId = null;
   let selectedThemeId = 'emerald';
@@ -3262,6 +3290,7 @@ requestAnimationFrame(tick);
       unitTagInput.value = unit.tag || '';
       unitSubInput.value = unit.subtitle || '';
       selectedThemeId = unit.themeId || 'emerald';
+      if (unitSkipSpellCheck) unitSkipSpellCheck.checked = Boolean(unit.skipSpelling);
       draftWords = structuredClone(unit.words || []);
       unitDeleteBtn.hidden = false;
     } else {
@@ -3271,6 +3300,7 @@ requestAnimationFrame(tick);
       unitTagInput.value = `UNIT ${n}`;
       unitSubInput.value = '课堂精讲 · 单元词包';
       selectedThemeId = UNIT_THEME_PRESETS[n % UNIT_THEME_PRESETS.length].id;
+      if (unitSkipSpellCheck) unitSkipSpellCheck.checked = true;
       draftWords = [];
       unitDeleteBtn.hidden = true;
     }
@@ -3378,6 +3408,7 @@ requestAnimationFrame(tick);
       tag: unitTagInput.value.trim() || `UNIT ${getCustomUnits().length + 1}`,
       subtitle: unitSubInput.value.trim() || '课堂自定义单元包',
       themeId: selectedThemeId,
+      skipSpelling: Boolean(unitSkipSpellCheck?.checked),
       words: valid,
     });
     const allTiers = getAllPackTiers();
@@ -3404,6 +3435,31 @@ requestAnimationFrame(tick);
       retractCardsAndEnterFreshPack();
     }
     showPullBanner('UNIT PACK READY', `已保存并切换至【${saved.name}】（共 ${valid.length} 词）`, 2400);
+  });
+
+  unitShareLinkBtn?.addEventListener('click', async () => {
+    const valid = draftWords.filter((w) => String(w.word || '').trim().length > 0);
+    if (!valid.length) {
+      showPullBanner('NOTICE', '请先添加至少 1 个单词再生成分享链接', 2000);
+      return;
+    }
+    sound.call('click');
+    const unitPayload = {
+      name: unitNameInput.value.trim() || '分享单元',
+      tag: unitTagInput.value.trim() || 'UNIT',
+      subtitle: unitSubInput.value.trim() || '分享的单元词包',
+      themeId: selectedThemeId,
+      skipSpelling: Boolean(unitSkipSpellCheck?.checked),
+      words: valid,
+    };
+    const encoded = encodeUnitShare(unitPayload);
+    const shareUrl = `${window.location.origin}${window.location.pathname}?unit=${encoded}`;
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      showPullBanner('SHARE LINK COPIED', '分享链接已复制！发给任何人点开即可自动导入该单元', 3200);
+    } catch {
+      window.prompt('复制下方链接分享给其他人（点开自动导入本单元）：', shareUrl);
+    }
   });
 
   unitDeleteBtn?.addEventListener('click', () => {

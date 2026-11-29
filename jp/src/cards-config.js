@@ -291,6 +291,7 @@ export function upsertCustomUnit(unitData) {
     name: String(unitData.name || '未命名单元').trim().slice(0, 24),
     subtitle: String(unitData.subtitle || '日语课堂自定义单元包').trim().slice(0, 32),
     themeId: UNIT_THEME_PRESETS.some((p) => p.id === unitData.themeId) ? unitData.themeId : 'sakura',
+    skipSpelling: Boolean(unitData.skipSpelling),
     words: Array.isArray(unitData.words) ? unitData.words : [],
   };
   const idx = customUnits.findIndex((u) => u.id === clean.id);
@@ -298,6 +299,50 @@ export function upsertCustomUnit(unitData) {
   else customUnits.push(clean);
   saveCustomUnits();
   return clean;
+}
+
+export function encodeUnitShare(unit) {
+  const compact = {
+    n: unit.name,
+    t: unit.tag,
+    s: unit.subtitle,
+    c: unit.themeId,
+    k: unit.skipSpelling ? 1 : 0,
+    w: (unit.words || []).map((x) => [x.word, x.kana || '', x.romaji || '', x.pos || '', x.meaning || '', x.rarity || 'holo']),
+  };
+  const bytes = new TextEncoder().encode(JSON.stringify(compact));
+  let bin = '';
+  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+export function decodeUnitShare(encoded) {
+  try {
+    const b64 = encoded.replace(/-/g, '+').replace(/_/g, '/');
+    const pad = b64.length % 4 ? '='.repeat(4 - (b64.length % 4)) : '';
+    const bin = atob(b64 + pad);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    const obj = JSON.parse(new TextDecoder().decode(bytes));
+    if (!obj || !Array.isArray(obj.w)) return null;
+    return {
+      name: obj.n || '分享日语单元',
+      tag: obj.t || 'SHARED',
+      subtitle: obj.s || '好友分享的日语 N4 单元包',
+      themeId: obj.c || 'sakura',
+      skipSpelling: Boolean(obj.k),
+      words: obj.w.map((arr) => ({
+        word: arr[0] || '',
+        kana: arr[1] || arr[0] || '',
+        romaji: arr[2] || '',
+        pos: arr[3] || 'N4語彙',
+        meaning: arr[4] || '',
+        rarity: arr[5] || 'holo',
+      })),
+    };
+  } catch {
+    return null;
+  }
 }
 
 export function deleteCustomUnit(unitId) {
@@ -367,6 +412,7 @@ export function getAllPackTiers() {
       shadow: preset.shadow,
       accent: preset.accent,
       isGodStyle: u.themeId === 'obsidian',
+      skipSpelling: Boolean(u.skipSpelling),
       words: u.words || [],
     };
   });

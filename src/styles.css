@@ -4376,3 +4376,25 @@ html[data-studio-light="day"] .studio-in option {
 .flip-side-btn.back-flip-btn:hover {
   background: rgba(102, 227, 255, 0.32);
 }
+
+
+/* 单元免拼写开关行 */
+.studio-check-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--chrome-ink);
+  cursor: pointer;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: rgba(50, 173, 98, 0.1);
+  border: 1px solid rgba(50, 173, 98, 0.28);
+}
+
+.studio-check-row input {
+  width: 16px;
+  height: 16px;
+  accent-color: #22a05b;
+  cursor: pointer;
+}

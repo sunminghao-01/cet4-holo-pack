@@ -6,7 +6,7 @@
   <meta name="description" content="日语 JLPT N4 词汇全息拆卡互动台：632 词 N4 难度分级卡池、假名读音与日语朗读、独立翻面看中文及教师单元备课中心。">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231b1429'/><path d='M16 4 19.2 12.8 28 16 19.2 19.2 16 28 12.8 19.2 4 16 12.8 12.8Z' fill='%23ff8fb8'/></svg>">
   <title>JLPT N4 · 日语词汇全息拆卡台</title>
-  <link rel="stylesheet" href="src/styles.css?v=20261127jp1">
+  <link rel="stylesheet" href="src/styles.css?v=20261128a">
 </head>
 <body>
   <h1 class="sr-only">日语 JLPT N4 词汇全息拆卡互动台</h1>
@@ -27,8 +27,8 @@
         <span>英语 CET-4 ↗</span>
       </a>
 
-      <button class="util-btn studio-btn" id="unitStudioBtn" type="button" title="日语老师备课：单独制作每一课的单元卡包">
-        <span>＋ 单元备课</span>
+      <button class="util-btn studio-btn" id="unitStudioBtn" type="button" title="所有人均可自由添加日语单词、制作单元卡包并生成分享链接">
+        <span>＋ 加单词/建单元</span>
       </button>
 
       <button class="util-btn mode-btn" id="themeModeBtn" type="button" aria-label="切换舞台灯光模式">
@@ -350,6 +350,11 @@
             <div class="studio-swatches" id="unitThemeSwatches"></div>
           </div>
 
+          <label class="studio-check-row">
+            <input id="unitSkipSpellCheck" type="checkbox">
+            <span>本单元抽到重复卡<strong>免拼写</strong>（直接收回开下一包）</span>
+          </label>
+
           <div class="studio-bulk">
             <div class="studio-bulk-head">
               <strong>快速批量导入本课日语单词</strong>
@@ -370,13 +375,14 @@
 
           <div class="studio-foot">
             <button class="binder-reset" id="unitDeleteBtn" type="button" hidden>删除该单元</button>
-            <button class="dock-btn primary" id="unitSaveUseBtn" type="button">💾 保存并使用该单元包上课</button>
+            <button class="binder-tool-btn" id="unitShareLinkBtn" type="button" title="生成可分享给任何人的日语单元链接">🔗 复制分享链接</button>
+            <button class="dock-btn primary" id="unitSaveUseBtn" type="button">💾 保存并使用该单元包</button>
           </div>
         </div>
       </div>
     </section>
   </div>
 
-  <script type="module" src="src/main.js?v=20261127jp1"></script>
+  <script type="module" src="src/main.js?v=20261128a"></script>
 </body>
 </html>

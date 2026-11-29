@@ -151,7 +151,7 @@ const TIER_STYLES = {
   },
 };
 
-const corpusResp = await fetch(new URL('./cet4-corpus.json?v=20261127h', import.meta.url));
+const corpusResp = await fetch(new URL('./cet4-corpus.json?v=20261128a', import.meta.url));
 const rawTuples = await corpusResp.json();
 const totalCount = rawTuples.length;
 
@@ -208,6 +208,7 @@ const DEFAULT_DEMO_UNITS = [
     name: 'Unit 5',
     subtitle: '课堂精讲 · 春节与年兽传说（按难度分级）',
     themeId: 'cobalt',
+    skipSpelling: true,
     words: [
       // ---- SECRET · 殿堂词王（高阶低频/拼写与词义双难，2 词） ----
       { word: 'synonymous', pos: 'adj.', meaning: '同义的；近义的', phonetic: '/sɪˈnɑːnɪməs/', collocation: 'be synonymous with', example: 'Red lanterns are synonymous with Chinese New Year.', rarity: 'secret', freq5y: 25 },
@@ -249,7 +250,7 @@ const DEFAULT_DEMO_UNITS = [
   },
 ];
 
-const UNIT5_SYNC_KEY = 'cet4-unit5-graded-v1';
+const UNIT5_SYNC_KEY = 'cet4-unit5-graded-v2';
 
 export function loadCustomUnits() {
   try {
@@ -258,7 +259,7 @@ export function loadCustomUnits() {
       if (!localStorage.getItem(UNIT5_SYNC_KEY)) {
         const gradedU5 = structuredClone(DEFAULT_DEMO_UNITS[0]);
         const idx = raw.findIndex((u) => /unit\s*5/i.test(u.name || '') || /unit\s*5/i.test(u.tag || ''));
-        if (idx >= 0) raw[idx] = { ...gradedU5, id: raw[idx].id };
+        if (idx >= 0) raw[idx] = { ...gradedU5, id: raw[idx].id, skipSpelling: true };
         else raw.push(gradedU5);
         localStorage.setItem(UNITS_STORAGE_KEY, JSON.stringify(raw));
         localStorage.setItem(UNIT5_SYNC_KEY, '1');
@@ -335,6 +336,7 @@ export function upsertCustomUnit(unitData) {
     name: String(unitData.name || '未命名单元').trim().slice(0, 24),
     subtitle: String(unitData.subtitle || '课堂自定义单元包').trim().slice(0, 32),
     themeId: UNIT_THEME_PRESETS.some((p) => p.id === unitData.themeId) ? unitData.themeId : 'emerald',
+    skipSpelling: Boolean(unitData.skipSpelling),
     words: Array.isArray(unitData.words) ? unitData.words : [],
   };
   const idx = customUnits.findIndex((u) => u.id === clean.id);
@@ -342,6 +344,51 @@ export function upsertCustomUnit(unitData) {
   else customUnits.push(clean);
   saveCustomUnits();
   return clean;
+}
+
+export function encodeUnitShare(unit) {
+  const compact = {
+    n: unit.name,
+    t: unit.tag,
+    s: unit.subtitle,
+    c: unit.themeId,
+    k: unit.skipSpelling ? 1 : 0,
+    w: (unit.words || []).map((x) => [x.word, x.pos || '', x.meaning || '', x.rarity || 'holo', x.phonetic || '', x.collocation || '', x.example || '']),
+  };
+  const bytes = new TextEncoder().encode(JSON.stringify(compact));
+  let bin = '';
+  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+export function decodeUnitShare(encoded) {
+  try {
+    const b64 = encoded.replace(/-/g, '+').replace(/_/g, '/');
+    const pad = b64.length % 4 ? '='.repeat(4 - (b64.length % 4)) : '';
+    const bin = atob(b64 + pad);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    const obj = JSON.parse(new TextDecoder().decode(bytes));
+    if (!obj || !Array.isArray(obj.w)) return null;
+    return {
+      name: obj.n || '分享单元',
+      tag: obj.t || 'SHARED',
+      subtitle: obj.s || '好友分享的单元词包',
+      themeId: obj.c || 'emerald',
+      skipSpelling: Boolean(obj.k),
+      words: obj.w.map((arr) => ({
+        word: arr[0] || '',
+        pos: arr[1] || 'n.',
+        meaning: arr[2] || '',
+        rarity: arr[3] || 'holo',
+        phonetic: arr[4] || '',
+        collocation: arr[5] || '',
+        example: arr[6] || '',
+      })),
+    };
+  } catch {
+    return null;
+  }
 }
 
 export function deleteCustomUnit(unitId) {
@@ -411,6 +458,7 @@ export function getAllPackTiers() {
       shadow: preset.shadow,
       accent: preset.accent,
       isGodStyle: u.themeId === 'obsidian',
+      skipSpelling: Boolean(u.skipSpelling),
       words: u.words || [],
     };
   });
