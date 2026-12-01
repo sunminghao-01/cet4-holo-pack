@@ -14,7 +14,7 @@ import {
   getAllPackTiers,
   encodeUnitShare,
   decodeUnitShare,
-} from './cards-config.js?v=20261128a';
+} from './cards-config.js?v=20261201a';
 import { createSoundController } from './sound.js';
 
 function speakWord(word) {
@@ -261,6 +261,7 @@ const POOL_BY_RARITY = {
   holo: CARD_POOL.filter((c) => c.rarity === 'holo'),
   ultra: CARD_POOL.filter((c) => c.rarity === 'ultra'),
   secret: CARD_POOL.filter((c) => c.rarity === 'secret'),
+  mythic: CARD_POOL.filter((c) => c.rarity === 'mythic'),
 };
 
 function rollRarityByWeights(weights) {
@@ -304,13 +305,13 @@ function generatePackRoll({ forceGod = false } = {}) {
       defs = Array.from({ length: 5 }, () => pickFromRarity('holo'));
     }
   } else if (forceGod) {
-    // 欧皇全闪包：5 张全为 必考全息 / 压轴金卡 / 殿堂词王
+    // 欧皇全闪包：5 张全为 必考全息 / 压轴金卡 / 殿堂词王，极低 2% 概率触发至臻隐藏
     const rarities = [
       'holo',
       'ultra',
       Math.random() < 0.65 ? 'ultra' : 'holo',
       'ultra',
-      Math.random() < 0.78 ? 'secret' : 'ultra',
+      Math.random() < 0.02 ? 'mythic' : Math.random() < 0.78 ? 'secret' : 'ultra',
     ];
     defs = rarities.map(pickFromRarity);
   } else {
@@ -1115,6 +1116,7 @@ const PEEK_RARITY_NAMES = {
   holo: '全息虹彩',
   ultra: '超稀有金光',
   secret: '秘藏幻彩神迹',
+  mythic: '♛ 至臻隐藏 · 墨韵锦鲤神迹',
 };
 
 function shakePackPeek() {
@@ -1229,6 +1231,21 @@ function buildCardMarkup(cardDef, { foilVariant = null, showNew = false } = {}) 
   const back = buildCardBackMarkup(cardDef);
   const stampHtml = foilVariant ? `<span class="foil-stamp">${foilVariant.label}</span>` : '';
   const newHtml = showNew ? `<span class="new-badge">NEW</span>` : `<span class="new-badge" hidden>NEW</span>`;
+
+  if (cardDef.fullArtImage) {
+    return (
+      edges +
+      back +
+      `<div class="card-face full-art-face">` +
+      `${newHtml}${stampHtml}` +
+      `<img class="card-full-art" src="${cardDef.fullArtImage}" alt="${cardDef.name}">` +
+      `<i class="foil-holo"></i>` +
+      `<i class="foil-glare"></i>` +
+      `<i class="foil-clearcoat"></i>` +
+      `<button class="flip-side-btn full-art-flip-btn" type="button" data-flip-card="1">↻ 翻面看典藏志</button>` +
+      `</div>`
+    );
+  }
   const frontColloc = stripChineseForFront(cardDef.collocation) || `${cardDef.pos} ${cardDef.word}`;
   const hasChineseInExample = /[\u4e00-\u9fff]/.test(cardDef.example || '');
   const frontExample = hasChineseInExample ? '点击卡片翻面查看中文释义 ↻' : cardDef.example;
@@ -1375,7 +1392,7 @@ function flipCard(cardObj, { silentBanner = false } = {}) {
     cardObj.newBadgeEl.classList.remove('dup-badge', 'dup-passed');
     cardObj.newBadgeEl.hidden = false;
   } else if (!isNew) {
-    const skipSpell = Boolean(getActiveTier()?.skipSpelling);
+    const skipSpell = Boolean(getActiveTier()?.skipSpelling || def.fullArtImage);
     cardObj.isDuplicate = true;
     cardObj.spellPassed = skipSpell;
     if (cardObj.newBadgeEl) {
@@ -1406,15 +1423,23 @@ function flipCard(cardObj, { silentBanner = false } = {}) {
     cardObj.el.classList.add('front-visible', 'answer-ready');
   }
 
-  sound.call('cardFlip', def.rarity, cardObj.slot);
+  sound.call('cardFlip', def.rarity === 'mythic' ? 'secret' : def.rarity, cardObj.slot);
   spawnFlipBurst(cardObj);
-  triggerStageImpact(def.rarity);
+  triggerStageImpact(def.rarity === 'mythic' ? 'secret' : def.rarity);
 
   if (!silentBanner && rank >= 4) {
-    showPullBanner(
-      def.rarity === 'secret' ? 'MYTHIC CET-4 WORD' : 'ULTRA FREQUENCY HIT',
-      `${def.rarity === 'secret' ? '殿堂词王' : '压轴金卡'} · ${def.word}（近5年 ${def.freq5y} 次）`
-    );
+    if (def.rarity === 'mythic') {
+      showPullBanner(
+        '♛ MYTHIC CHASE DISCOVERED',
+        `至臻隐藏出货 · ${def.name}（0.5% 超稀有锦鲤护体！）`,
+        4800
+      );
+    } else {
+      showPullBanner(
+        def.rarity === 'secret' ? 'MYTHIC CET-4 WORD' : 'ULTRA FREQUENCY HIT',
+        `${def.rarity === 'secret' ? '殿堂词王' : '压轴金卡'} · ${def.word}（近5年 ${def.freq5y} 次）`
+      );
+    }
   }
 
   updateDockButtons();
@@ -1718,7 +1743,7 @@ function getFilteredBinderDefs() {
   }
 
   if (binderTier !== 'all') {
-    list = list.filter((d) => d.rarity === binderTier);
+    list = list.filter((d) => (binderTier === 'secret' ? d.rarity === 'secret' || d.rarity === 'mythic' : d.rarity === binderTier));
   }
 
   if (q) {
@@ -1767,12 +1792,15 @@ function renderBinderGrid() {
       data-card-id="${def.id}"
       style="${unlocked ? `--slot-bg:${def.frameBg};--slot-plaque:${def.plaqueBg};--slot-ink:${def.textColor};--slot-win:${def.windowBg}` : ''}"
     >
-      <div class="binder-art binder-vocab-art">
+      <div class="binder-art binder-vocab-art ${unlocked && def.fullArtImage ? 'is-full-art-thumb' : ''}">
         ${foilTag}
         ${countTag}
-        <span class="binder-freq-badge">${unlocked ? `${def.freq5y}次` : 'LOCKED'}</span>
-        <strong class="binder-word-hero">${unlocked ? def.word : '???'}</strong>
-        <span class="binder-word-ipa">${unlocked ? def.phonetic : `5年考频 ${def.freq5y} 次`}</span>
+        ${unlocked && def.fullArtImage
+          ? `<img class="binder-full-art-img" src="${def.fullArtImage}" alt="${def.name}">`
+          : `<span class="binder-freq-badge">${unlocked ? `${def.freq5y}次` : def.rarity === 'mythic' ? '♛ 0.5% 至臻' : 'LOCKED'}</span>
+             <strong class="binder-word-hero">${unlocked ? def.word : '???'}</strong>
+             <span class="binder-word-ipa">${unlocked ? def.phonetic : def.rarity === 'mythic' ? '隐藏水墨闪卡' : `5年考频 ${def.freq5y} 次`}</span>`
+        }
         ${unlocked ? `<div class="binder-card-actions">
           <button class="binder-mini-btn" type="button" data-binder-speak="${def.word}" title="朗读发音">🔊</button>
           <button class="binder-mini-btn master-btn ${mastered ? 'is-mastered' : ''}" type="button" data-master-id="${def.id}" title="标记掌握状态">${mastered ? '✓ 已掌握' : '记住了'}</button>
