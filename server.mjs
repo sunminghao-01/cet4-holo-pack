@@ -17,7 +17,6 @@ const MIME = {
   '.webp': 'image/webp',
   '.jpg': 'image/jpeg',
   '.svg': 'image/svg+xml',
-  '.glb': 'model/gltf-binary',
 };
 
 const server = http.createServer((req, res) => {

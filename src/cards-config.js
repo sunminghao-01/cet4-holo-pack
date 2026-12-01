@@ -38,9 +38,9 @@ export const PACK_TIERS = [
       [['common', 38], ['rare', 46], ['holo', 14], ['ultra', 2]],
       [['rare', 52], ['holo', 36], ['ultra', 10], ['secret', 2]],
       [['rare', 34], ['holo', 46], ['ultra', 16], ['secret', 4]],
-      [['mythic', 100]],
+      [['holo', 44], ['ultra', 40], ['secret', 16]],
     ],
-    pityHit: [['mythic', 100]],
+    pityHit: [['ultra', 68], ['secret', 32]],
   },
 ];
 
@@ -52,7 +52,7 @@ export const PACK_THEMES = PACK_TIERS.map((t) => ({
   shadow: t.shadow,
 }));
 
-export const RARITY_KEYS = ['common', 'rare', 'holo', 'ultra', 'secret', 'mythic'];
+export const RARITY_KEYS = ['common', 'rare', 'holo', 'ultra', 'secret'];
 
 export const RARITY_META = {
   common: { rank: 1, aura: 'rgba(148, 190, 255, 0.25)', shockColor: '#cfe2ff', autoFlip: true, cn: '常考基石' },
@@ -60,7 +60,6 @@ export const RARITY_META = {
   holo:   { rank: 3, aura: '#3ad8ff', shockColor: '#5ce6ff', autoFlip: false, cn: '必考全息' },
   ultra:  { rank: 4, aura: '#ffbe2e', shockColor: '#ffd454', autoFlip: false, cn: '压轴金卡' },
   secret: { rank: 5, aura: '#ff5cd6', shockColor: '#ff7ae6', autoFlip: false, cn: '殿堂词王' },
-  mythic: { rank: 6, aura: '#ff4d6d', shockColor: '#ffd76a', autoFlip: false, cn: '至臻隐藏' },
 };
 
 const TIER_STYLES = {
@@ -152,69 +151,37 @@ const TIER_STYLES = {
   },
 };
 
-const corpusResp = await fetch(new URL('./cet4-corpus.json?v=20261201c', import.meta.url));
+const corpusResp = await fetch(new URL('./cet4-corpus.json?v=20261201d', import.meta.url));
 const rawTuples = await corpusResp.json();
 const totalCount = rawTuples.length;
 
-const MYTHIC_CHASE_CARDS = [
-  {
-    id: 'ink-koi-nosb',
-    word: 'Ink Koi · 墨韵锦鲤',
-    name: '墨韵锦鲤 No.sb',
-    pos: 'MYTHIC',
-    meaning: '水墨奇缘 · 锦鲤护体 · 锦鲤跃龙门（四级必过至臻隐藏卡）',
-    freq5y: 99,
-    rarity: 'mythic',
-    examFocus: '水墨全息典藏 · 0.5% 超稀有',
-    collocation: '泼墨成渊 · 好运连连',
-    phonetic: 'No.sb · HOLOGRAPHIC',
-    example: '以参考人物为原型创作的东方水墨风锦鲤全息闪卡，编号 No.sb，四级全词库抽取难度最高的唯一至臻隐藏神卡！',
-    tag: '0.5% 至臻',
-    trait: '水墨奇缘 · 锦鲤跃龙门',
-    serial: 'No.sb',
-    rarityMark: '♛♛♛',
-    rarityLabel: '至臻隐藏 · MYTHIC',
-    frameBg: 'linear-gradient(135deg, #2b1d12 0%, #c99846 28%, #141218 52%, #a83232 76%, #241911 100%)',
-    plaqueBg: 'linear-gradient(180deg, rgba(20, 16, 14, 0.95), rgba(10, 8, 8, 0.98))',
-    edgeColor: '#e5ba62',
-    textColor: '#fff4d2',
-    windowBg: 'radial-gradient(circle at 50% 45%, rgba(255, 214, 128, 0.35), rgba(14, 16, 20, 0.95))',
-    fullArtImage: 'assets/cards/ink-koi-nosb.jpg',
-    blenderViewerUrl: 'ink-koi/index.html',
+export const CARD_POOL = rawTuples.map((t, idx) => {
+  const [word, pos, meaning, freq5y, rIdx, examFocus, collocation, phonetic, example] = t;
+  const rarity = RARITY_KEYS[rIdx] || 'common';
+  const tierStyle = TIER_STYLES[rarity];
+  const palette = tierStyle.palettes[idx % tierStyle.palettes.length];
+  const id = word.toLowerCase();
+  return {
+    id,
+    word,
+    name: word,
+    pos,
+    meaning,
+    freq5y,
+    rarity,
+    examFocus: examFocus || 'CET-4 真题词汇',
+    collocation: collocation || `CET-4 · ${pos} ${word}`,
+    phonetic: phonetic || `CET-4 #${idx + 1}`,
+    example: example || `真题考频：近5年约 ${freq5y} 次 · 释义：${pos} ${meaning}`,
+    tag: `${freq5y}次`,
+    trait: `${pos} ${meaning}`,
+    serial: `${String(idx + 1).padStart(4, '0')}/${totalCount}`,
+    rarityMark: tierStyle.rarityMark,
+    rarityLabel: tierStyle.rarityLabel,
+    ...palette,
     character: null,
-  },
-];
-
-export const CARD_POOL = [
-  ...MYTHIC_CHASE_CARDS,
-  ...rawTuples.map((t, idx) => {
-    const [word, pos, meaning, freq5y, rIdx, examFocus, collocation, phonetic, example] = t;
-    const rarity = RARITY_KEYS[rIdx] || 'common';
-    const tierStyle = TIER_STYLES[rarity];
-    const palette = tierStyle.palettes[idx % tierStyle.palettes.length];
-    const id = word.toLowerCase();
-    return {
-      id,
-      word,
-      name: word,
-      pos,
-      meaning,
-      freq5y,
-      rarity,
-      examFocus: examFocus || 'CET-4 真题词汇',
-      collocation: collocation || `CET-4 · ${pos} ${word}`,
-      phonetic: phonetic || `CET-4 #${idx + 1}`,
-      example: example || `真题考频：近5年约 ${freq5y} 次 · 释义：${pos} ${meaning}`,
-      tag: `${freq5y}次`,
-      trait: `${pos} ${meaning}`,
-      serial: `${String(idx + 1).padStart(4, '0')}/${totalCount}`,
-      rarityMark: tierStyle.rarityMark,
-      rarityLabel: tierStyle.rarityLabel,
-      ...palette,
-      character: null,
-    };
-  }),
-];
+  };
+});
 
 export const CARD_BY_ID = new Map(CARD_POOL.map((c) => [c.id, c]));
 

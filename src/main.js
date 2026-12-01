@@ -14,7 +14,7 @@ import {
   getAllPackTiers,
   encodeUnitShare,
   decodeUnitShare,
-} from './cards-config.js?v=20261201c';
+} from './cards-config.js?v=20261201d';
 import { createSoundController } from './sound.js';
 
 function speakWord(word) {
@@ -261,7 +261,6 @@ const POOL_BY_RARITY = {
   holo: CARD_POOL.filter((c) => c.rarity === 'holo'),
   ultra: CARD_POOL.filter((c) => c.rarity === 'ultra'),
   secret: CARD_POOL.filter((c) => c.rarity === 'secret'),
-  mythic: CARD_POOL.filter((c) => c.rarity === 'mythic'),
 };
 
 function rollRarityByWeights(weights) {
@@ -305,13 +304,13 @@ function generatePackRoll({ forceGod = false } = {}) {
       defs = Array.from({ length: 5 }, () => pickFromRarity('holo'));
     }
   } else if (forceGod) {
-    // 欧皇全闪包：5 张全为 必考全息 / 压轴金卡 / 殿堂词王，极低 2% 概率触发至臻隐藏
+    // 欧皇全闪包：5 张全为 必考全息 / 压轴金卡 / 殿堂词王
     const rarities = [
       'holo',
       'ultra',
       Math.random() < 0.65 ? 'ultra' : 'holo',
       'ultra',
-      'mythic',
+      Math.random() < 0.78 ? 'secret' : 'ultra',
     ];
     defs = rarities.map(pickFromRarity);
   } else {
@@ -332,7 +331,6 @@ function generatePackRoll({ forceGod = false } = {}) {
   rest.splice(centerIdx, 0, topCard);
 
   const entries = rest.map((def) => {
-    if (def.blenderViewerUrl) return { def, foilVariant: null };
     const foilChance = isGodPack ? 0.55 : def.rarity === 'common' ? 0.16 : 0.24;
     const foilVariant = Math.random() < foilChance ? pickOne(FOIL_VARIANTS) : null;
     return { def, foilVariant };
@@ -1117,7 +1115,6 @@ const PEEK_RARITY_NAMES = {
   holo: '全息虹彩',
   ultra: '超稀有金光',
   secret: '秘藏幻彩神迹',
-  mythic: '♛ 至臻隐藏 · 墨韵锦鲤神迹',
 };
 
 function shakePackPeek() {
@@ -1232,32 +1229,6 @@ function buildCardMarkup(cardDef, { foilVariant = null, showNew = false } = {}) 
   const back = buildCardBackMarkup(cardDef);
   const stampHtml = foilVariant ? `<span class="foil-stamp">${foilVariant.label}</span>` : '';
   const newHtml = showNew ? `<span class="new-badge">NEW</span>` : `<span class="new-badge" hidden>NEW</span>`;
-
-  if (cardDef.fullArtImage) {
-    if (cardDef.blenderViewerUrl) {
-      return (
-        edges +
-        back +
-        `<div class="card-face full-art-face raw-blender-face">` +
-        `${newHtml}` +
-        `<img class="card-full-art" src="${cardDef.fullArtImage}" alt="${cardDef.name}">` +
-        `<span class="blender-open-pill">✦ 点卡赏析 Blender 3D 原效果</span>` +
-        `</div>`
-      );
-    }
-    return (
-      edges +
-      back +
-      `<div class="card-face full-art-face">` +
-      `${newHtml}${stampHtml}` +
-      `<img class="card-full-art" src="${cardDef.fullArtImage}" alt="${cardDef.name}">` +
-      `<i class="foil-holo"></i>` +
-      `<i class="foil-glare"></i>` +
-      `<i class="foil-clearcoat"></i>` +
-      `<button class="flip-side-btn full-art-flip-btn" type="button" data-flip-card="1">↻ 翻面看典藏志</button>` +
-      `</div>`
-    );
-  }
   const frontColloc = stripChineseForFront(cardDef.collocation) || `${cardDef.pos} ${cardDef.word}`;
   const hasChineseInExample = /[\u4e00-\u9fff]/.test(cardDef.example || '');
   const frontExample = hasChineseInExample ? '点击卡片翻面查看中文释义 ↻' : cardDef.example;
@@ -1404,7 +1375,7 @@ function flipCard(cardObj, { silentBanner = false } = {}) {
     cardObj.newBadgeEl.classList.remove('dup-badge', 'dup-passed');
     cardObj.newBadgeEl.hidden = false;
   } else if (!isNew) {
-    const skipSpell = Boolean(getActiveTier()?.skipSpelling || def.fullArtImage);
+    const skipSpell = Boolean(getActiveTier()?.skipSpelling);
     cardObj.isDuplicate = true;
     cardObj.spellPassed = skipSpell;
     if (cardObj.newBadgeEl) {
@@ -1435,23 +1406,15 @@ function flipCard(cardObj, { silentBanner = false } = {}) {
     cardObj.el.classList.add('front-visible', 'answer-ready');
   }
 
-  sound.call('cardFlip', def.rarity === 'mythic' ? 'secret' : def.rarity, cardObj.slot);
+  sound.call('cardFlip', def.rarity, cardObj.slot);
   spawnFlipBurst(cardObj);
-  triggerStageImpact(def.rarity === 'mythic' ? 'secret' : def.rarity);
+  triggerStageImpact(def.rarity);
 
   if (!silentBanner && rank >= 4) {
-    if (def.rarity === 'mythic') {
-      showPullBanner(
-        '♛ MYTHIC CHASE DISCOVERED',
-        `至臻隐藏出货 · ${def.name}（0.5% 超稀有锦鲤护体！）`,
-        4800
-      );
-    } else {
-      showPullBanner(
-        def.rarity === 'secret' ? 'MYTHIC CET-4 WORD' : 'ULTRA FREQUENCY HIT',
-        `${def.rarity === 'secret' ? '殿堂词王' : '压轴金卡'} · ${def.word}（近5年 ${def.freq5y} 次）`
-      );
-    }
+    showPullBanner(
+      def.rarity === 'secret' ? 'MYTHIC CET-4 WORD' : 'ULTRA FREQUENCY HIT',
+      `${def.rarity === 'secret' ? '殿堂词王' : '压轴金卡'} · ${def.word}（近5年 ${def.freq5y} 次）`
+    );
   }
 
   updateDockButtons();
@@ -1554,10 +1517,6 @@ function spawnPackCards() {
       }
       if (clockSec - cardObj.flippedAt < 0.24) return;
       sound.call('click');
-      if (cardObj.def.blenderViewerUrl) {
-        openBlenderViewer(cardObj.def.blenderViewerUrl);
-        return;
-      }
       zoomedCard = zoomedCard === cardObj ? null : cardObj;
     });
 
@@ -1759,7 +1718,7 @@ function getFilteredBinderDefs() {
   }
 
   if (binderTier !== 'all') {
-    list = list.filter((d) => (binderTier === 'secret' ? d.rarity === 'secret' || d.rarity === 'mythic' : d.rarity === binderTier));
+    list = list.filter((d) => d.rarity === binderTier);
   }
 
   if (q) {
@@ -1808,15 +1767,12 @@ function renderBinderGrid() {
       data-card-id="${def.id}"
       style="${unlocked ? `--slot-bg:${def.frameBg};--slot-plaque:${def.plaqueBg};--slot-ink:${def.textColor};--slot-win:${def.windowBg}` : ''}"
     >
-      <div class="binder-art binder-vocab-art ${unlocked && def.fullArtImage ? 'is-full-art-thumb' : ''}">
+      <div class="binder-art binder-vocab-art">
         ${foilTag}
         ${countTag}
-        ${unlocked && def.fullArtImage
-          ? `<img class="binder-full-art-img" src="${def.fullArtImage}" alt="${def.name}">`
-          : `<span class="binder-freq-badge">${unlocked ? `${def.freq5y}次` : def.rarity === 'mythic' ? '♛ 0.5% 至臻' : 'LOCKED'}</span>
-             <strong class="binder-word-hero">${unlocked ? def.word : '???'}</strong>
-             <span class="binder-word-ipa">${unlocked ? def.phonetic : def.rarity === 'mythic' ? '隐藏水墨闪卡' : `5年考频 ${def.freq5y} 次`}</span>`
-        }
+        <span class="binder-freq-badge">${unlocked ? `${def.freq5y}次` : 'LOCKED'}</span>
+        <strong class="binder-word-hero">${unlocked ? def.word : '???'}</strong>
+        <span class="binder-word-ipa">${unlocked ? def.phonetic : `5年考频 ${def.freq5y} 次`}</span>
         ${unlocked ? `<div class="binder-card-actions">
           <button class="binder-mini-btn" type="button" data-binder-speak="${def.word}" title="朗读发音">🔊</button>
           <button class="binder-mini-btn master-btn ${mastered ? 'is-mastered' : ''}" type="button" data-master-id="${def.id}" title="标记掌握状态">${mastered ? '✓ 已掌握' : '记住了'}</button>
@@ -2078,13 +2034,6 @@ binderGrid.addEventListener('click', (e) => {
   }
   const slotEl = e.target.closest('.binder-slot.readable');
   if (!slotEl) return;
-  const def = CARD_BY_ID.get(slotEl.dataset.cardId);
-  if (def?.blenderViewerUrl) {
-    sound.call('click');
-    closeBinder();
-    openBlenderViewer(def.blenderViewerUrl);
-    return;
-  }
   sound.call('click');
   openWordDetail(slotEl.dataset.cardId);
 });
@@ -3559,39 +3508,3 @@ requestAnimationFrame(tick);
     importUnitsInput.value = '';
   });
 })();
-
-
-/* ==========================================================================
-   Blender 原版 3D 视差全息卡赏析弹窗（无任何 prism-holo-pack 滤镜叠加）
-   ========================================================================== */
-const blenderViewerModal = $('#blenderViewerModal');
-const blenderViewerBackdrop = $('#blenderViewerBackdrop');
-const blenderViewerFrame = $('#blenderViewerFrame');
-const closeBlenderViewerBtn = $('#closeBlenderViewerBtn');
-
-function openBlenderViewer(url) {
-  if (!blenderViewerModal || !blenderViewerFrame) return;
-  zoomedCard = null;
-  dismissShowcaseCard();
-  if (blenderViewerFrame.getAttribute('src') !== url) {
-    blenderViewerFrame.setAttribute('src', url);
-  }
-  blenderViewerModal.hidden = false;
-}
-
-function closeBlenderViewer() {
-  if (!blenderViewerModal || blenderViewerModal.hidden) return;
-  blenderViewerModal.hidden = true;
-  if (blenderViewerFrame) blenderViewerFrame.removeAttribute('src');
-}
-
-closeBlenderViewerBtn?.addEventListener('click', () => {
-  sound.call('click');
-  closeBlenderViewer();
-});
-blenderViewerBackdrop?.addEventListener('click', closeBlenderViewer);
-window.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && blenderViewerModal && !blenderViewerModal.hidden) {
-    closeBlenderViewer();
-  }
-});
