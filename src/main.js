@@ -14,7 +14,7 @@ import {
   getAllPackTiers,
   encodeUnitShare,
   decodeUnitShare,
-} from './cards-config.js?v=20261201b';
+} from './cards-config.js?v=20261201c';
 import { createSoundController } from './sound.js';
 
 function speakWord(word) {
@@ -332,6 +332,7 @@ function generatePackRoll({ forceGod = false } = {}) {
   rest.splice(centerIdx, 0, topCard);
 
   const entries = rest.map((def) => {
+    if (def.blenderViewerUrl) return { def, foilVariant: null };
     const foilChance = isGodPack ? 0.55 : def.rarity === 'common' ? 0.16 : 0.24;
     const foilVariant = Math.random() < foilChance ? pickOne(FOIL_VARIANTS) : null;
     return { def, foilVariant };
@@ -1233,6 +1234,17 @@ function buildCardMarkup(cardDef, { foilVariant = null, showNew = false } = {}) 
   const newHtml = showNew ? `<span class="new-badge">NEW</span>` : `<span class="new-badge" hidden>NEW</span>`;
 
   if (cardDef.fullArtImage) {
+    if (cardDef.blenderViewerUrl) {
+      return (
+        edges +
+        back +
+        `<div class="card-face full-art-face raw-blender-face">` +
+        `${newHtml}` +
+        `<img class="card-full-art" src="${cardDef.fullArtImage}" alt="${cardDef.name}">` +
+        `<span class="blender-open-pill">✦ 点卡赏析 Blender 3D 原效果</span>` +
+        `</div>`
+      );
+    }
     return (
       edges +
       back +
@@ -1542,6 +1554,10 @@ function spawnPackCards() {
       }
       if (clockSec - cardObj.flippedAt < 0.24) return;
       sound.call('click');
+      if (cardObj.def.blenderViewerUrl) {
+        openBlenderViewer(cardObj.def.blenderViewerUrl);
+        return;
+      }
       zoomedCard = zoomedCard === cardObj ? null : cardObj;
     });
 
@@ -2062,6 +2078,13 @@ binderGrid.addEventListener('click', (e) => {
   }
   const slotEl = e.target.closest('.binder-slot.readable');
   if (!slotEl) return;
+  const def = CARD_BY_ID.get(slotEl.dataset.cardId);
+  if (def?.blenderViewerUrl) {
+    sound.call('click');
+    closeBinder();
+    openBlenderViewer(def.blenderViewerUrl);
+    return;
+  }
   sound.call('click');
   openWordDetail(slotEl.dataset.cardId);
 });
@@ -3536,3 +3559,39 @@ requestAnimationFrame(tick);
     importUnitsInput.value = '';
   });
 })();
+
+
+/* ==========================================================================
+   Blender 原版 3D 视差全息卡赏析弹窗（无任何 prism-holo-pack 滤镜叠加）
+   ========================================================================== */
+const blenderViewerModal = $('#blenderViewerModal');
+const blenderViewerBackdrop = $('#blenderViewerBackdrop');
+const blenderViewerFrame = $('#blenderViewerFrame');
+const closeBlenderViewerBtn = $('#closeBlenderViewerBtn');
+
+function openBlenderViewer(url) {
+  if (!blenderViewerModal || !blenderViewerFrame) return;
+  zoomedCard = null;
+  dismissShowcaseCard();
+  if (blenderViewerFrame.getAttribute('src') !== url) {
+    blenderViewerFrame.setAttribute('src', url);
+  }
+  blenderViewerModal.hidden = false;
+}
+
+function closeBlenderViewer() {
+  if (!blenderViewerModal || blenderViewerModal.hidden) return;
+  blenderViewerModal.hidden = true;
+  if (blenderViewerFrame) blenderViewerFrame.removeAttribute('src');
+}
+
+closeBlenderViewerBtn?.addEventListener('click', () => {
+  sound.call('click');
+  closeBlenderViewer();
+});
+blenderViewerBackdrop?.addEventListener('click', closeBlenderViewer);
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && blenderViewerModal && !blenderViewerModal.hidden) {
+    closeBlenderViewer();
+  }
+});

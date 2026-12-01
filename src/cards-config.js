@@ -152,7 +152,7 @@ const TIER_STYLES = {
   },
 };
 
-const corpusResp = await fetch(new URL('./cet4-corpus.json?v=20261201b', import.meta.url));
+const corpusResp = await fetch(new URL('./cet4-corpus.json?v=20261201c', import.meta.url));
 const rawTuples = await corpusResp.json();
 const totalCount = rawTuples.length;
 
@@ -180,6 +180,7 @@ const MYTHIC_CHASE_CARDS = [
     textColor: '#fff4d2',
     windowBg: 'radial-gradient(circle at 50% 45%, rgba(255, 214, 128, 0.35), rgba(14, 16, 20, 0.95))',
     fullArtImage: 'assets/cards/ink-koi-nosb.jpg',
+    blenderViewerUrl: 'ink-koi/index.html',
     character: null,
   },
 ];
