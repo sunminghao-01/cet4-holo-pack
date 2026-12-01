@@ -14,7 +14,7 @@ import {
   getAllPackTiers,
   encodeUnitShare,
   decodeUnitShare,
-} from './cards-config.js?v=20261201a';
+} from './cards-config.js?v=20261201b';
 import { createSoundController } from './sound.js';
 
 function speakWord(word) {
@@ -311,7 +311,7 @@ function generatePackRoll({ forceGod = false } = {}) {
       'ultra',
       Math.random() < 0.65 ? 'ultra' : 'holo',
       'ultra',
-      Math.random() < 0.02 ? 'mythic' : Math.random() < 0.78 ? 'secret' : 'ultra',
+      'mythic',
     ];
     defs = rarities.map(pickFromRarity);
   } else {

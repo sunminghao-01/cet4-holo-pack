@@ -38,9 +38,9 @@ export const PACK_TIERS = [
       [['common', 38], ['rare', 46], ['holo', 14], ['ultra', 2]],
       [['rare', 52], ['holo', 36], ['ultra', 10], ['secret', 2]],
       [['rare', 34], ['holo', 46], ['ultra', 16], ['secret', 4]],
-      [['holo', 44], ['ultra', 40], ['secret', 15.5], ['mythic', 0.5]],
+      [['mythic', 100]],
     ],
-    pityHit: [['ultra', 67], ['secret', 31.5], ['mythic', 1.5]],
+    pityHit: [['mythic', 100]],
   },
 ];
 
@@ -152,7 +152,7 @@ const TIER_STYLES = {
   },
 };
 
-const corpusResp = await fetch(new URL('./cet4-corpus.json?v=20261201a', import.meta.url));
+const corpusResp = await fetch(new URL('./cet4-corpus.json?v=20261201b', import.meta.url));
 const rawTuples = await corpusResp.json();
 const totalCount = rawTuples.length;
 
